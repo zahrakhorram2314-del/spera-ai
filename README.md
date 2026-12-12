@@ -98,6 +98,14 @@ SPERA-AI gives me a way to explore these questions through a practical project, 
 ## Project Vision
 
 The long-term vision is to develop SPERA-AI into a useful, transparent, and human-centred AI companion for general assistance and defensive security awareness.
+## Interaction Modes
+To adapt to different user needs and urgency levels, SPERA-AI is structured around distinct response modes:
+
+* **Fast Triage:** Quick initial assessment of suspicious messages, links, or urgent requests.
+* **Deep Reasoning:** Step-by-step analysis of psychological triggers, context, and potential threat indicators.
+* **Calm Advisor:** Grounded, supportive step-by-step guidance if a user suspects they have already fallen for a scam or acted under pressure.
+* **Balanced & Web Grounded:** Everyday assistance and research-oriented explanations with clear boundaries on live verification.
+
 
 The central idea is simple:
 
