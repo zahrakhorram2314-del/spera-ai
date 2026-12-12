@@ -1,3 +1,14 @@
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,24,15&height=200&section=header&text=spera-ai&fontSize=80&animation=twinkle&fontColor=ffffff" />
+</div>
+
+
+
+
+
+
+
+
 # SPERA-AI | An AI-Powered, Human-Centered Security Companion
 
 SPERA-AI is an ongoing project exploring how artificial intelligence can support digital security awareness while taking human behaviour and decision-making into account.
