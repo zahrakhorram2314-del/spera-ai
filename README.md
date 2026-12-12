@@ -1,68 +1,93 @@
-# SPERA | An AI-Powered, Human-Centered Security Companion
+# SPERA-AI | An AI-Powered, Human-Centered Security Companion
 
-SPERA is an ongoing AI project exploring the connection between **artificial intelligence, defensive cybersecurity, and human psychology**.
+SPERA-AI is an ongoing project exploring how artificial intelligence can support digital security awareness while taking human behaviour and decision-making into account.
 
-Digital safety is not only about protecting systems and identifying technical threats. It also involves understanding how people make decisions, how social engineering influences behaviour, and how AI can help people respond more thoughtfully and safely.
+## About the Project
 
-The project is being developed from the perspective of a psychology student interested in human behaviour, Human-AI Interaction, and Responsible AI.
+I began developing SPERA-AI around a question that sits at the intersection of technology and psychology:
 
-## What SPERA Is Designed to Explore
+**How can an AI assistant help people understand digital risks, evaluate the information available to them, and make more informed decisions without creating unnecessary fear or false confidence?**
+
+Digital safety is not only a technical issue. It is also shaped by how people interpret messages, respond to pressure, establish trust, and make decisions under uncertainty. This is why I am interested in exploring cybersecurity through a human-centred perspective.
+
+As a psychology student interested in Human-AI Interaction and Responsible AI, I approach this project not simply as an exercise in building an AI tool, but as an opportunity to examine how technical assistance and an understanding of human behaviour can work together.
+
+## What SPERA-AI Is Designed to Explore
 
 ### 1. General AI Assistance
-SPERA aims to support users with everyday tasks such as:
+
+SPERA-AI is intended to support everyday activities such as:
 - Learning and research
 - Understanding technology and AI concepts
 - Writing and problem-solving
 - Organising ideas and improving productivity
 
 ### 2. Defensive Cybersecurity Awareness
-SPERA is designed to help explain and assess defensive security topics, including:
+
+The project explores how AI can help users understand defensive security topics, including:
 - Phishing, impersonation, and suspicious messages
-- Social engineering techniques and warning signs
+- Social engineering techniques and their warning signs
 - Security alerts, event records, and log analysis when relevant data is provided
 - Vulnerability assessment findings and remediation priorities
 
-Any security assessment should be evidence-based and limited to systems and information the user is authorised to assess.
+Security assessments should be evidence-based and limited to systems and information the user is authorised to assess.
 
-### 3. Psychology Meets Cybersecurity
-A key focus of SPERA is the human side of digital security. It explores how social engineering can exploit:
+### 3. The Human Side of Cybersecurity
+
+One area I find particularly important is the relationship between human psychology and digital security.
+
+Social engineering can take advantage of ordinary patterns in human behaviour, including:
 - False urgency and fear
 - Perceived authority and trust
 - Curiosity and emotional pressure
 - Cognitive biases and familiar social situations
 
-The goal is to help people recognise manipulation and make informed decisions—not to blame people for being targeted.
+My aim is to explore how an AI assistant can help explain these patterns and support more informed decisions, without blaming people who are targeted by manipulation.
 
 ### 4. SIEM and Security Analysis
-SPERA aims to explain concepts used in Security Information and Event Management (SIEM), including security events, alerts, correlation, prioritisation, and false positives.
 
-Analysis of live SIEM environments or security systems requires an actual, authorised integration. SPERA does not claim to access, monitor, or scan external systems unless those capabilities have been implemented and explicitly connected.
+SPERA-AI also explores concepts used in Security Information and Event Management (SIEM), such as security events, alerts, correlation, prioritisation, and false positives.
+
+Analysis of live SIEM environments or external security systems requires an actual, authorised integration. SPERA-AI does not claim to access, monitor, or scan external systems unless those capabilities have been implemented and explicitly connected.
 
 ### 5. Responsible AI, Privacy, and Trust
-The project emphasises:
+
+Responsible design is an important part of this project. The principles I am working to incorporate include:
 - Respect for user privacy and data minimisation
 - Clear communication of uncertainty and limitations
 - Resistance to prompt injection and conflicting instructions
 - Avoiding unsupported claims about security incidents
-- Assessing each new scenario independently rather than assuming it is connected to a previous one
-- Keeping human judgement and authorisation central to security decisions
+- Assessing each new scenario independently instead of assuming it is connected to an earlier one
+- Keeping human judgement and proper authorisation central to security decisions
+
+## Research Perspective and Design Principles
+
+I am particularly interested in the idea that useful security assistance should do more than label something as safe or dangerous. It should help explain what information supports an assessment, what remains uncertain, and why a particular concern deserves attention.
+
+This leads to several design principles:
+
+- **Context-aware assessment:** Consider the available context rather than relying on isolated signals.
+- **Evidence-based reasoning:** Distinguish observed information from assumptions.
+- **Clear communication:** Explain potential risks in language people can understand.
+- **Calibrated uncertainty:** Avoid presenting incomplete information as a definite conclusion.
+- **User autonomy:** Support informed decisions rather than making decisions on behalf of users.
+
+These principles describe the project's direction; they should not be read as a claim that every capability is already implemented or independently validated.
 
 ## Project Motivation
 
-As a psychology student, I am interested in how cognition, behaviour, and decision-making can inform the design of safer AI systems.
+My background in psychology has shaped the questions I bring to this project. I am interested in how cognition, behaviour, trust, and decision-making can inform the design of safer and more responsible AI systems.
 
-SPERA is an opportunity to explore a practical question:
-
-**How can an AI assistant combine technical security awareness with a better understanding of human behaviour to support safer digital decisions?**
+SPERA-AI gives me a way to explore these questions through a practical project, while continuing to learn about defensive cybersecurity, AI system design, and Human-AI Interaction.
 
 ## Project Vision
 
-The long-term vision is to develop SPERA into a useful, transparent, and human-centred AI companion for general assistance and defensive security awareness.
+The long-term vision is to develop SPERA-AI into a useful, transparent, and human-centred AI companion for general assistance and defensive security awareness.
 
 The central idea is simple:
 
-> Better digital security starts with both better technology and a better understanding of people.
+> Better digital security requires not only better technology, but also a better understanding of people.
 
 ## Project Status
 
-**Ongoing development.** The capabilities described here represent the project's goals and design direction. Actual functionality depends on the features implemented and the integrations made available.
+**Ongoing development.** I am continuing to refine the project and its approach. The topics and capabilities described in this README represent the project's current goals and design direction. Actual functionality depends on the features implemented and the integrations made available.
