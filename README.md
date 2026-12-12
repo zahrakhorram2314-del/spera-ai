@@ -77,6 +77,7 @@ Responsible design is an important part of this project. The principles I am wor
 - Avoiding unsupported claims about security incidents
 - Assessing each new scenario independently instead of assuming it is connected to an earlier one
 - Keeping human judgement and proper authorisation central to security decisions
+- Providing calm, non-judgmental guidance (Calm Advisor mode) when a user has already clicked a suspicious link or made a risky move, focusing on recovery rather than blame
 
 ## Research Perspective and Design Principles
 
