@@ -2,6 +2,13 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,24,15&height=200&section=header&text=spera-ai&fontSize=80&animation=twinkle&fontColor=ffffff" />
 </div>
 
+<div align="center">
+
+![AI Security](https://img.shields.io/badge/Focus-Defensive%20AI%20%26%20Behavior-0f766e?style=for-the-badge)
+![Built with Google AI Studio](https://img.shields.io/badge/Prototype-Google%20AI%20Studio-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Active%20Research-1e293b?style=for-the-badge)
+
+</div>
 
 
 
