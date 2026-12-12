@@ -12,10 +12,6 @@
 
 
 
-
-
-
-
 # SPERA-AI | An AI-Powered, Human-Centered Security Companion
 
 SPERA-AI is an ongoing project exploring how artificial intelligence can support digital security awareness while taking human behaviour and decision-making into account.
