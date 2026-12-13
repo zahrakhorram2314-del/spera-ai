@@ -1,6 +1,4 @@
-<div align="center">
-  <img src="assets/mana-guard-logo.svg" alt="Mana Guard Animated Logo" width="760" />
-</div>
+<img src="./assets/mana-guard-logo.svg" alt="Mana Guard Animated Logo" width="760" />
 
 
 
