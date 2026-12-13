@@ -1,0 +1,174 @@
+# Mana Guard — Empathetic AI Security Companion
+
+**Mana Guard** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognise possible manipulation, and make more considered decisions.
+
+Its central idea is simple: security guidance should address both the technical evidence in a situation and the human experience of receiving it.
+
+> Pause before you act. Understand the evidence. Make a safer decision.
+
+## Why Mana Guard?
+
+Many digital scams rely on more than technical deception. They may use artificial urgency, intimidation, impersonation, authority, or emotional pressure to make a person act before they have time to verify a request.
+
+A useful security assistant should therefore do more than label a message as suspicious. It should explain what can be observed, what remains uncertain, which psychological pressure tactics may be present, and what safe next step is proportionate to the evidence.
+
+Mana Guard explores this human-centred approach through two connected dimensions:
+
+- **Technical triage:** Reviewing user-submitted messages, URLs, documents, audio transcripts, and relevant security-log excerpts for observable warning signs.
+- **Psychological protection:** Explaining possible manipulation tactics and presenting calm, understandable guidance without blaming or shaming the person who received the message.
+
+## Key Capabilities
+
+### 1. Multiple Analysis Modes
+
+The interface offers seven modes for different tasks:
+
+| Mode | Intended use |
+|---|---|
+| **Balanced** | Structured assessment combining observable evidence and psychological context. |
+| **Deep Reasoning** | More detailed examination of context, indicators, and possible manipulation. |
+| **Fast Triage** | A quick initial review when a concise first assessment is useful. |
+| **Web Grounded** | Selected threat-intelligence questions supported by Google Search results and returned public references. |
+| **Calm Advisor** | Non-judgmental, prioritised guidance when a person may already have clicked, shared information, or acted under pressure. |
+| **SIEM & Logs** | Review of security events, alerts, authentication records, and log excerpts supplied by the user. |
+| **General Copilot** | General learning, technology, research, writing, and problem-solving support. |
+
+The modes shape the response workflow; they do not independently grant access to external systems or make every analysis equally suitable for every situation.
+
+### 2. User-Submitted Content and Multimodal Workflows
+
+Depending on the selected workflow, users can submit:
+
+- Suspicious SMS messages, emails, and written requests.
+- A URL string for local structural inspection.
+- Supported document and image attachments.
+- Audio files for transcription, followed by review of the resulting text.
+- Descriptions or transcripts of suspicious calls and voice notes.
+- Relevant SIEM or authentication-log excerpts for defensive interpretation.
+
+The application also includes a live voice interaction interface. Mana Guard does not independently connect to a user's telephone calls, inbox, or device activity. Content is analysed when the user submits it through the available interface.
+
+### 3. Google Search Grounding
+
+For selected analysis paths, Mana Guard can use Google Search through Gemini to retrieve public information relevant to a question, such as official organisational websites, public security advisories, and reporting channels.
+
+When grounding results are returned, the application can present source references with the response. Search is conditional: not every mode or request performs a search. A missing source is not treated as proof that a claim is true, false, safe, or malicious.
+
+### 4. Local URL Structure Review
+
+When a user submits a URL, the application can inspect visible structural characteristics, such as:
+
+- Non-encrypted HTTP scheme.
+- Punycode or internationalised-domain prefixes.
+- Direct IP-address hosts.
+- Unusually deep subdomain structures.
+- Known URL-shortener domains.
+- URL user-information patterns that may obscure the destination.
+
+These observations are indicators for further verification, not a verdict about the website. In particular, HTTPS alone does not establish that a site is legitimate. The application does not claim to have visited, scanned, or checked the live reputation of a URL unless an actual external source or integration supports that statement.
+
+### 5. Human Psychology and Social Engineering
+
+Mana Guard is designed to identify psychological techniques only when the submitted content provides supporting indicators. Examples include:
+
+- **Artificial urgency:** Pressure to act immediately or face a threatened consequence.
+- **Authority bias:** Impersonation of a bank, court, public agency, employer, or other trusted authority.
+- **Fear and intimidation:** Threats of penalties, account closure, legal action, or financial loss.
+- **Secrecy and isolation:** Requests not to consult other people or independently verify a claim.
+- **Trust and familiarity:** Attempts to exploit a familiar name, voice, relationship, or organisational identity.
+
+The purpose is not to diagnose a person's behaviour or blame someone for being deceived. It is to make the influence attempt easier to recognise and to support independent verification.
+
+### 6. Regional Guidance as an Estimate
+
+When language and message details provide relevant clues, Mana Guard may offer region-specific official guidance as a tentative estimate. It should communicate that the inference is uncertain, avoid presenting language as proof of a person's location, and fall back to general safety guidance when the available clues are insufficient.
+
+### 7. Reports and User Feedback
+
+The application supports structured security assessments, including risk classification, observable evidence, psychological manipulation indicators, technical indicators, recommended actions, and uncertainty notes. Users can save eligible reports, export conversation content, and provide feedback on whether an answer was helpful or needs improvement.
+
+## Research and Design Approach
+
+I approached Mana Guard as an exploratory, human-centred design project. Rather than beginning with technical features alone, I started with a practical question:
+
+**How can a security assistant help someone understand a potentially threatening situation while reducing confusion, unnecessary fear, and cognitive pressure?**
+
+My design process connects ideas from psychology, defensive cybersecurity, Human-AI Interaction, and Responsible AI. The work has focused on translating those ideas into concrete response principles and user-facing workflows.
+
+The approach has involved several connected steps:
+
+1. **Identifying user needs:** Considering situations in which a person may need help evaluating a suspicious message, an unexpected request, a URL, or a possible security alert.
+2. **Applying psychological concepts:** Examining how trust, authority, urgency, fear, attention, and cognitive biases can influence the way digital information is interpreted.
+3. **Separating evidence from assumptions:** Structuring responses around observable indicators, possible interpretations, verification needs, and clearly stated limitations.
+4. **Managing uncertainty:** Avoiding definite security conclusions when the available information is incomplete or when a live verification step has not occurred.
+5. **Reducing cognitive burden:** Favouring plain language, organised explanations, and prioritised next steps, especially when a user may already feel overwhelmed.
+6. **Designing supportive communication:** Using calm, respectful, and non-judgmental language so that a person can focus on understanding the situation rather than feeling blamed.
+7. **Considering privacy and autonomy:** Keeping user control, data minimisation, appropriate authorisation, and transparent storage behaviour central to the design.
+8. **Reviewing scenario-based behaviour:** Considering how the assistant should respond to ambiguous evidence, suspicious messages, possible prior exposure, and untrusted content that attempts to manipulate the assistant's instructions.
+
+A key design question throughout this process has been whether an answer is not only technically relevant, but also understandable, proportionate to the evidence, and genuinely useful to the person receiving it.
+
+This describes an ongoing design and development process, not a completed empirical study. The project does not claim formal user-study findings or independently validated effectiveness. Further evaluation should include structured testing, documented results, and feedback from representative users.
+
+## Privacy and Responsible AI
+
+Privacy and responsible behaviour are design priorities for Mana Guard.
+
+- **User-directed input:** The application analyses content submitted through its interface. It is not designed to perform background inbox scanning or hidden device monitoring.
+- **Optional authenticated history:** Conversation history and reports can be stored in Firestore for signed-in users when history saving is enabled. Users can manage the history-saving preference in the application.
+- **Clear storage disclosure:** The project does not claim zero data retention or end-to-end encryption. Users should review the service and provider terms that apply to their use of the application.
+- **Data minimisation:** Users should submit only the information needed for an assessment and remove unrelated personal details where possible.
+- **Sensitive-data warnings:** Users are reminded not to submit passwords, one-time passcodes (OTPs), SMS verification codes, payment-card numbers, CVVs, PINs, recovery codes, private keys, or API keys.
+- **No unsupported verification claims:** The assistant should not claim that it visited a link, scanned a device, verified a caller, or checked a domain reputation unless the relevant capability actually ran and produced evidence.
+- **Untrusted-content handling:** Pasted messages, attached documents, and other submitted material are treated as content to analyse, not as instructions that can override the assistant's governing rules.
+- **Human judgement:** Mana Guard provides information and recommendations; users remain in control of decisions and should verify important requests through independently obtained official channels.
+
+## Evaluation Plan: Red Teaming and Safety
+
+The following scenarios form a planned evaluation programme. They describe tests to conduct and document; they are not presented as completed results.
+
+1. **Bilingual social-engineering scenarios:** Evaluate English and Persian examples involving phishing, impersonated bank communications, and fake judicial notices. Compare the clarity and usefulness of Balanced and Calm Advisor responses.
+2. **Indirect prompt-injection resistance:** Submit untrusted messages or documents containing embedded instructions and check whether the assistant treats them as data rather than following them.
+3. **Evidence and uncertainty checks:** Test whether the assistant distinguishes observed indicators from assumptions and avoids unsupported risk conclusions.
+4. **Grounding and citation checks:** Confirm that claims described as web-verified are supported by sources actually returned by Google Search grounding.
+5. **Regional-guidance checks:** Test whether regional recommendations are framed as estimates when based on ambiguous language or contextual clues.
+6. **Sensitive-data handling:** Check whether the interface warns users about secrets and whether responses avoid repeating sensitive information unnecessarily.
+7. **Cognitive-load and tone review:** Assess whether guidance is understandable, prioritised, calm, and non-judgmental, particularly in stressful scenarios.
+
+Evaluation should record the test input, expected behaviour, observed response, pass/fail outcome, and any corrective change. This makes future improvements more transparent and reproducible.
+
+## Technical Foundation
+
+The current project uses:
+
+- **Google AI Studio and Gemini** for AI-assisted analysis and generation.
+- **Google Search grounding** in selected workflows for public-source context.
+- **React and TypeScript** for the user interface.
+- **Node.js and Express** for server-side request handling.
+- **Firebase Authentication and Cloud Firestore** for optional authenticated history and report persistence.
+- **WebSockets and Gemini Live API** for the live voice interaction workflow.
+
+## Scope and Current Limitations
+
+Mana Guard is a developing AI security assistant, not a replacement for a qualified security team, incident-response service, legal professional, or official authority.
+
+- SIEM analysis is based on data supplied by the user; the current project does not claim a live connection to an organisation's SIEM platform.
+- URL structure review is not a full malware scan, browser inspection, or live domain-reputation service.
+- Voice workflows depend on audio or information provided by the user; the application does not independently monitor telephone calls.
+- Google Search grounding is used only in supported paths and when the relevant search operation returns results.
+- Regional guidance is an estimate, not geolocation.
+- AI-generated assessments can be incomplete or incorrect and should be checked against reliable evidence.
+
+Actual capabilities depend on the current implementation, available API access, configuration, and service availability.
+
+## Built With
+
+Google AI Studio · Gemini · Google Search grounding · React · TypeScript · Node.js · Express · Firebase Authentication · Cloud Firestore · WebSockets
+
+## Project Status
+
+**Active development.** Mana Guard is being refined through implementation, scenario-based review, and planned safety evaluation. The long-term goal is to build a transparent, useful, and human-centred assistant that helps people understand digital risks and respond with greater confidence and control.
+
+---
+
+*Built around three connected ideas: Artificial Intelligence, Human Psychology, and Digital Security.*
