@@ -1,13 +1,7 @@
 <div align="center">
-  <img src="assets/banner.png" alt="Mana Guard Banner" width="420" />
-  <h1>Mana Guard — Empathetic AI Security Companion</h1>
-  <p><em>Repository: <code>spera-ai</code> (formerly SPERA)</em></p>
-
-  <img src="https://shields.io" alt="Google AI Studio" />
-  <img src="https://shields.io" alt="Gemini" />
-  <img src="https://shields.io" alt="Bilingual" />
-  <img src="https://shields.io" alt="Active Development" />
+  <img src="assets/mana-guard-logo.svg" alt="Mana Guard Animated Logo" width="760" />
 </div>
+
 
 
 
