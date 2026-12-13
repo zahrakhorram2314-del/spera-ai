@@ -1,0 +1,120 @@
+<svg xmlns="http://w3.org" viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="Mana Guard Animated Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111F"/>
+      <stop offset="55%" stop-color="#0B1D33"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+
+    <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .pulse-ring {
+      transform-origin: 125px 120px;
+      animation: calmBreath 3.8s ease-in-out infinite;
+    }
+    .pulse-ring-delay {
+      transform-origin: 125px 120px;
+      animation: calmBreath 3.8s ease-in-out 1.9s infinite;
+    }
+    .shield-draw {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawLine 2s ease-out forwards;
+    }
+    .monogram {
+      opacity: 0;
+      animation: fadeLift 1.2s ease-out 0.9s forwards;
+    }
+    .title {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      fill: #F0F9FF;
+    }
+    .subtitle {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 4.2px;
+      fill: #5EEAD4;
+    }
+    .tagline {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      fill: #94A3B8;
+      letter-spacing: 0.4px;
+    }
+    .scan-dot {
+      animation: orbitPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes calmBreath {
+      0%   { transform: scale(0.86); opacity: 0.52; }
+      65%  { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeLift {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+  </style>
+
+  <!-- پس‌زمینه -->
+  <rect x="0" y="0" width="820" height="240" rx="22" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="817" height="237" rx="20.5" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- حلقه‌های تنفس آرام (نماد آرام‌سازی شناختی) -->
+  <circle class="pulse-ring" cx="125" cy="120" r="68" fill="none" stroke="#2DD4BF" stroke-width="1.6"/>
+  <circle class="pulse-ring-delay" cx="125" cy="120" r="68" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
+
+  <!-- سپر بیرونی (نماد دفاع سایبری) -->
+  <path class="shield-draw" filter="url(#softGlow)"
+        d="M125 46 L181 69 V116 C181 154 156 181 125 196 C94 181 69 154 69 116 V69 Z"
+        fill="#0D223A" fill-opacity="0.72"
+        stroke="url(#shieldStroke)" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- قوس محافظ داخلی (نماد مراقبت و همدلی) -->
+  <path d="M90 128 C98 156 113 170 125 177 C137 170 152 156 160 128"
+        fill="none" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- مونوگرام دست‌ساز M -->
+  <g class="monogram" filter="url(#softGlow)">
+    <path d="M97 142 V96 L125 123 L153 96 V142"
+          fill="none" stroke="url(#coreGrad)" stroke-width="6.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="scan-dot" cx="125" cy="91" r="4.2" fill="#99F6E4"/>
+  </g>
+
+  <!-- تایپوگرافی -->
+  <text x="235" y="114" class="title">MANA GUARD</text>
+  <text x="237" y="145" class="subtitle">EMPATHETIC AI SECURITY</text>
+  <line x1="237" y1="162" x2="625" y2="162" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="237" y="186" class="tagline">Pause before you act. Understand the evidence. Make a safer decision.</text>
+</svg>
