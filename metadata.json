@@ -1,0 +1,6 @@
+{
+  "name": "SPERA",
+  "description": "An Empathetic AI Security Companion Protecting Users from Social Engineering & Scams.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and SPERA preference settings isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "fa"]
+        },
+        "saveHistoryEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "saveHistoryEnabled", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A SPERA security consultation or threat analysis session owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "fa"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["standard", "deep_thinking", "fast_triage", "calm_advisor", "threat_intel", "siem_defense", "universal"]
+        },
+        "lastRiskLevel": {
+          "type": "string",
+          "enum": ["NONE", "LOW", "SUSPICIOUS", "HIGH", "CRITICAL"]
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "language", "mode", "lastRiskLevel", "messageCount", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a user's SPERA conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "calmModeTriggered": {
+          "type": "boolean"
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["NONE", "LOW", "SUSPICIOUS", "HIGH", "CRITICAL"]
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "analyzedUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "ownerId", "role", "content", "calmModeTriggered", "riskLevel", "createdAt"]
+    },
+    "SecurityReport": {
+      "title": "SecurityReport",
+      "description": "Structured threat assessment and psychological manipulation report generated during an analysis.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["LOW", "SUSPICIOUS", "HIGH", "CRITICAL"]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "evidencePoints": {
+          "type": "array",
+          "description": "Observable evidence items (max 12)"
+        },
+        "manipulationTechniques": {
+          "type": "array",
+          "description": "Identified manipulation techniques (max 10)"
+        },
+        "technicalIndicators": {
+          "type": "array",
+          "description": "Observable technical indicators (max 15)"
+        },
+        "recommendedActions": {
+          "type": "array",
+          "description": "Prioritized protective actions (max 10)"
+        },
+        "uncertaintyNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "calmModeTriggered": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "fa"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "conversationId",
+        "title",
+        "riskLevel",
+        "summary",
+        "evidencePoints",
+        "manipulationTechniques",
+        "technicalIndicators",
+        "recommendedActions",
+        "uncertaintyNote",
+        "calmModeTriggered",
+        "language",
+        "createdAt"
+      ]
+    },
+    "GuidanceFeedback": {
+      "title": "GuidanceFeedback",
+      "description": "User helpfulness rating on a SPERA security analysis response.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "messageId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rating": {
+          "type": "string",
+          "enum": ["helpful", "needs_improvement"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "conversationId", "messageId", "rating", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and language/privacy preferences."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-owned security analysis conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Ordered messages inside a conversation."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SecurityReport" },
+      "description": "Structured threat assessment reports saved by the user."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/GuidanceFeedback" },
+      "description": "Helpful / Needs improvement feedback records."
+    }
+  }
+}

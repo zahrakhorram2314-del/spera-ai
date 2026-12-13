@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --spera-navy: #101426;
+    --spera-lavender: #a78bfa;
+    --spera-lavender-soft: #ede9fe;
+    --spera-teal: #64c8b5;
+    --spera-amber: #f4b860;
+    --spera-red: #e66b73;
+    --spera-bg: #f5f6fa;
+    --spera-surface: #ffffff;
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--spera-bg);
+    color: var(--spera-navy);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir='rtl'] {
+    font-family: 'Vazirmatn', 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] .font-display {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes spera-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes spera-risk-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  70% {
+    transform: scale(1.035, 1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.035, 1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes spera-risk-icon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+.spera-halo {
+  animation: spera-breathe 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.spera-risk-badge-high,
+.spera-risk-badge-critical {
+  position: relative;
+}
+
+.spera-risk-badge-high::after,
+.spera-risk-badge-critical::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.spera-risk-badge-high::after {
+  border: 1.5px solid rgba(234, 88, 12, 0.42);
+  animation: spera-risk-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.spera-risk-badge-critical::after {
+  border: 1.5px solid rgba(230, 107, 115, 0.65);
+  animation: spera-risk-ring 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.spera-risk-icon-pulse {
+  animation: spera-risk-icon 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spera-halo,
+  .spera-risk-badge-high::after,
+  .spera-risk-badge-critical::after,
+  .spera-risk-icon-pulse {
+    animation: none;
+  }
+  .spera-risk-badge-high::after,
+  .spera-risk-badge-critical::after {
+    opacity: 0;
+  }
+}
