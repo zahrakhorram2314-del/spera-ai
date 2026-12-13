@@ -89,6 +89,26 @@ This leads to several design principles:
 
 These principles describe the project's direction; they should not be read as a claim that every capability is already implemented or independently validated.
 
+## Research and Design Approach
+
+I approached Mana Guard as an exploratory, human-centred design project. Rather than starting with technology alone, I began by considering a practical question: what would make an AI security assistant genuinely useful to someone who may be confused, uncertain, or under pressure?
+
+My process has focused on connecting ideas from psychology, defensive cybersecurity, Human-AI Interaction, and Responsible AI, then translating them into design choices that can make the experience clearer and more supportive.
+
+The approach has involved several connected steps:
+
+1. **Identifying user needs:** Considering situations in which people may need help understanding a suspicious message, evaluating a possible risk, or deciding what to do next.
+2. **Applying a psychological perspective:** Exploring how trust, authority, urgency, fear, attention, and cognitive biases can influence people's interpretation of digital information.
+3. **Defining evidence-based responses:** Designing the assistant to distinguish available evidence from assumptions, explain uncertainty, and avoid presenting an unsupported conclusion as fact.
+4. **Reducing cognitive burden:** Prioritising clear language, organised explanations, and manageable next steps, especially when a user may already feel overwhelmed.
+5. **Building a supportive interaction style:** Emphasising calm, respectful, and non-judgmental communication so that users can focus on understanding the situation rather than feeling blamed.
+6. **Considering privacy and user autonomy:** Keeping data minimisation, appropriate authorisation, transparent limitations, and human decision-making central to the design.
+7. **Refining through scenario-based review:** Examining how the proposed instructions and response principles apply to different situations, including ambiguous evidence, suspicious messages, and attempts to manipulate the assistant's instructions.
+
+A key part of this process has been asking not only whether an answer is technically relevant, but also whether it is understandable, proportionate to the available evidence, and useful to the person receiving it.
+
+This is an ongoing, exploratory design process rather than a completed empirical study. The project does not claim formal user-testing results or independently validated effectiveness. Future development can build on this foundation through structured testing, user feedback, and evaluation against clearly defined criteria such as clarity, accuracy, uncertainty handling, privacy, and user experience.
+
 ## Project Motivation
 
 My background in psychology has shaped the questions I bring to this project. I am interested in how cognition, behaviour, trust, and decision-making can inform the design of safer and more responsible AI systems.
