@@ -1,3 +1,18 @@
+<div align="center">
+  <img src="assets/banner.png" alt="Mana Guard Banner" width="420" />
+  <h1>Mana Guard — Empathetic AI Security Companion</h1>
+  <p><em>Repository: <code>spera-ai</code> (formerly SPERA)</em></p>
+
+  <img src="https://shields.io" alt="Google AI Studio" />
+  <img src="https://shields.io" alt="Gemini" />
+  <img src="https://shields.io" alt="Bilingual" />
+  <img src="https://shields.io" alt="Active Development" />
+</div>
+
+
+
+
+
 # Mana Guard — Empathetic AI Security Companion
 
 **Mana Guard** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognize possible manipulation, and make more considered decisions.
