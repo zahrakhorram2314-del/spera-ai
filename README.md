@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,24,15&height=200&section=header&text=spera-ai&fontSize=80&animation=twinkle&fontColor=ffffff" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,24,15&height=200&section=header&text=mana-guard&fontSize=80&animation=twinkle&fontColor=ffffff" />
 </div>
 
 <div align="center">
@@ -12,13 +12,13 @@
 
 
 
-# SPERA-AI | An AI-Powered, Human-Centered Security Companion
+# Mana Guard | An AI-Powered, Human-Centered Security Companion
 
-SPERA-AI is an ongoing project exploring how artificial intelligence can support digital security awareness while taking human behaviour and decision-making into account.
+Mana Guard is an ongoing project exploring how artificial intelligence can support digital security awareness while taking human behaviour and decision-making into account.
 
 ## About the Project
 
-I began developing SPERA-AI around a question that sits at the intersection of technology and psychology:
+I began developing Mana Guard around a question that sits at the intersection of technology and psychology:
 
 **How can an AI assistant help people understand digital risks, evaluate the information available to them, and make more informed decisions without creating unnecessary fear or false confidence?**
 
@@ -26,11 +26,11 @@ Digital safety is not only a technical issue. It is also shaped by how people in
 
 As a psychology student interested in Human-AI Interaction and Responsible AI, I approach this project not simply as an exercise in building an AI tool, but as an opportunity to examine how technical assistance and an understanding of human behaviour can work together.
 
-## What SPERA-AI Is Designed to Explore
+## What Mana Guard Is Designed to Explore
 
 ### 1. General AI Assistance
 
-SPERA-AI is intended to support everyday activities such as:
+Mana Guard is intended to support everyday activities such as:
 - Learning and research
 - Understanding technology and AI concepts
 - Writing and problem-solving
@@ -60,9 +60,9 @@ My aim is to explore how an AI assistant can help explain these patterns and sup
 
 ### 4. SIEM and Security Analysis
 
-SPERA-AI also explores concepts used in Security Information and Event Management (SIEM), such as security events, alerts, correlation, prioritisation, and false positives.
+Mana Guard also explores concepts used in Security Information and Event Management (SIEM), such as security events, alerts, correlation, prioritisation, and false positives.
 
-Analysis of live SIEM environments or external security systems requires an actual, authorised integration. SPERA-AI does not claim to access, monitor, or scan external systems unless those capabilities have been implemented and explicitly connected.
+Analysis of live SIEM environments or external security systems requires an actual, authorised integration. Mana Guard does not claim to access, monitor, or scan external systems unless those capabilities have been implemented and explicitly connected.
 
 ### 5. Responsible AI, Privacy, and Trust
 
@@ -93,13 +93,13 @@ These principles describe the project's direction; they should not be read as a 
 
 My background in psychology has shaped the questions I bring to this project. I am interested in how cognition, behaviour, trust, and decision-making can inform the design of safer and more responsible AI systems.
 
-SPERA-AI gives me a way to explore these questions through a practical project, while continuing to learn about defensive cybersecurity, AI system design, and Human-AI Interaction.
+Mana Guard gives me a way to explore these questions through a practical project, while continuing to learn about defensive cybersecurity, AI system design, and Human-AI Interaction.
 
 ## Project Vision
 
-The long-term vision is to develop SPERA-AI into a useful, transparent, and human-centred AI companion for general assistance and defensive security awareness.
+The long-term vision is to develop Mana Guard into a useful, transparent, and human-centred AI companion for general assistance and defensive security awareness.
 ## Interaction Modes
-To adapt to different user needs and urgency levels, SPERA-AI is structured around distinct response modes:
+To adapt to different user needs and urgency levels, Mana Guard is structured around distinct response modes:
 
 * **Fast Triage:** Quick initial assessment of suspicious messages, links, or urgent requests.
 * **Deep Reasoning:** Step-by-step analysis of psychological triggers, context, and potential threat indicators.
