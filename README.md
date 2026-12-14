@@ -4,7 +4,6 @@
 
 
 
-
 # Mana Guard — Empathetic AI Security Companion
 
 **Mana Guard** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognize possible manipulation, and make more considered decisions.
