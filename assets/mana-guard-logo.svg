@@ -1,66 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="Mana Guard Animated Logo">
-
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07111F"/>
-      <stop offset="55%" stop-color="#0B1D33"/>
-      <stop offset="100%" stop-color="#091526"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Mana Guard</title>
+  <desc id="logo-description">Animated shield logo for empathetic AI security.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#0b1d33"/>
+      <stop offset="1" stop-color="#091526"/>
     </linearGradient>
-
-    <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#60A5FA"/>
+    <linearGradient id="shield-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
     </linearGradient>
-
-    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#99F6E4"/>
-      <stop offset="100%" stop-color="#0EA5E9"/>
+    <linearGradient id="core-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#99f6e4"/>
+      <stop offset="1" stop-color="#38bdf8"/>
     </linearGradient>
-
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <style>
+      .shield { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw-shield 1.6s ease-out forwards, shield-glow 3.8s ease-in-out 1.6s infinite; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.8s ease-out infinite; }
+      .pulse-delayed { animation-delay: 1.9s; }
+      .core-light { animation: breathe 2.8s ease-in-out infinite; }
+      .spark { animation: twinkle 2.4s ease-in-out infinite; }
+      @keyframes draw-shield { to { stroke-dashoffset: 0; } }
+      @keyframes shield-glow { 0%, 100% { opacity: .9; } 50% { opacity: 1; } }
+      @keyframes pulse { 0% { opacity: .65; transform: scale(.72); } 75%, 100% { opacity: 0; transform: scale(1.16); } }
+      @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+      @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+        .shield { stroke-dashoffset: 0; }
+      }
+    </style>
   </defs>
 
-  <rect x="0" y="0" width="820" height="240" rx="22" fill="url(#bg)"/>
-  <rect x="1.5" y="1.5" width="817" height="237" rx="20.5" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect width="820" height="240" rx="22" fill="url(#background)"/>
+  <rect x="1.5" y="1.5" width="817" height="237" rx="20.5" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+  <path d="M205 42h570" stroke="#1e3a5f" stroke-width="1" opacity=".35"/>
+  <path d="M205 199h570" stroke="#1e3a5f" stroke-width="1" opacity=".35"/>
 
-  <circle cx="125" cy="120" r="58" fill="none" stroke="#2DD4BF" stroke-width="1.8" opacity="0.5">
-    <animate attributeName="r" values="58;82;82" dur="3.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.55;0;0" dur="3.8s" repeatCount="indefinite"/>
-  </circle>
+  <circle class="pulse" cx="125" cy="120" r="58" fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
+  <circle class="pulse pulse-delayed" cx="125" cy="120" r="58" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle class="spark" cx="57" cy="72" r="2" fill="#99f6e4"/>
+  <circle class="spark" cx="191" cy="164" r="1.7" fill="#38bdf8" style="animation-delay: 1.2s"/>
 
-  <circle cx="125" cy="120" r="58" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0">
-    <animate attributeName="r" values="58;82;82" begin="1.9s" dur="3.8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0;0" begin="1.9s" dur="3.8s" repeatCount="indefinite"/>
-  </circle>
-
-  <path filter="url(#softGlow)"
-        d="M125 46 L181 69 V116 C181 154 156 181 125 196 C94 181 69 154 69 116 V69 Z"
-        fill="#0D223A" fill-opacity="0.72"
-        stroke="url(#shieldStroke)" stroke-width="4" stroke-linejoin="round"
-        stroke-dasharray="420" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" from="420" to="0" dur="1.8s" fill="freeze"/>
-  </path>
-
-  <path d="M90 128 C98 156 113 170 125 177 C137 170 152 156 160 128"
-        fill="none" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-
-  <g filter="url(#softGlow)">
-    <path d="M97 142 V96 L125 123 L153 96 V142"
-          fill="none" stroke="url(#coreGrad)" stroke-width="6.5"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="125" cy="91" r="4.2" fill="#99F6E4">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/>
-    </circle>
+  <path d="M125 43 181 67v49c0 38-25 65-56 81-31-16-56-43-56-81V67z" fill="#0d223a" fill-opacity=".82" stroke="url(#shield-stroke)" stroke-width="4" stroke-linejoin="round" filter="url(#soft-glow)" class="shield"/>
+  <path d="M91 127c7 25 19 39 34 48 15-9 27-23 34-48" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <g filter="url(#soft-glow)">
+    <path d="M97 142V96l28 27 28-27v46" fill="none" stroke="url(#core-fill)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="core-light" cx="125" cy="89" r="4.2" fill="#99f6e4"/>
   </g>
 
-  <text x="235" y="114" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="52" font-weight="700" letter-spacing="3" fill="#F0F9FF">MANA GUARD</text>
-  <text x="237" y="145" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" letter-spacing="4.2" fill="#5EEAD4">EMPATHETIC AI SECURITY</text>
-  <line x1="237" y1="162" x2="625" y2="162" stroke="#1E3A5F" stroke-width="1.2"/>
-  <text x="237" y="186" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#94A3B8" letter-spacing="0.4">Pause before you act. Understand the evidence. Make a safer decision.</text>
+  <text x="235" y="111" fill="#f0f9ff" font-family="Inter, Segoe UI, sans-serif" font-size="49" font-weight="700" letter-spacing="3">MANA GUARD</text>
+  <text x="238" y="145" fill="#5eead4" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="4">EMPATHETIC AI SECURITY</text>
+  <path d="M238 161h388" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="238" y="184" fill="#a8b8cb" font-family="Inter, Segoe UI, sans-serif" font-size="13" letter-spacing=".15">Pause before you act. Understand the evidence. Make a safer decision.</text>
 </svg>
