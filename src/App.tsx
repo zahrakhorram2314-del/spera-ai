@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { AnalysisCard } from './components/AnalysisCard';
+import { AnimationStudioView } from './components/AnimationStudioView';
 import { resolveBreathingReason } from './components/GuidedBreathingWidget';
 import {
   ConversationHistoryView,
@@ -987,6 +988,8 @@ export default function App() {
               }}
             />
           )}
+
+          {activeNav === 'animation' && <AnimationStudioView t={t.animationStudio} />}
 
           {activeNav === 'history' && (
             <ConversationHistoryView
