@@ -1,4 +1,4 @@
-import type { AnalysisMode, Language, RiskLevel } from '../types/spera';
+import type { AnalysisMode, AnimationScene, Language, RiskLevel } from '../types/spera';
 
 export type KnowledgeTopicCategory = 'threats' | 'psychology' | 'habits';
 export type KnowledgeScamType = 'phishing' | 'smishing' | 'impersonation' | 'malware';
@@ -22,6 +22,7 @@ export interface TranslationBundle {
     analysis: string;
     reports: string;
     knowledge: string;
+    animation: string;
     history: string;
     settings: string;
   };
@@ -235,6 +236,19 @@ export interface TranslationBundle {
     privacyCallNote: string;
     closePanel: string;
   };
+  animationStudio: {
+    title: string;
+    subtitle: string;
+    promptLabel: string;
+    promptPlaceholder: string;
+    createButton: string;
+    downloadButton: string;
+    promptHelp: string;
+    localNotice: string;
+    outputHint: string;
+    sceneNames: Record<AnimationScene, string>;
+    generatedMessage: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Language, TranslationBundle> = {
@@ -245,6 +259,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       analysis: 'Threat Analysis',
       reports: 'Security Reports',
       knowledge: 'Knowledge Center',
+      animation: 'Animation Studio',
       history: 'Conversation History',
       settings: 'Settings & Privacy',
     },
@@ -775,6 +790,24 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         'Never speak passwords, OTP verification codes, or card numbers aloud during a voice session.',
       closePanel: 'Close voice panel',
     },
+    animationStudio: {
+      title: 'Animation Studio',
+      subtitle: 'Turn a short idea into a downloadable animated SVG.',
+      promptLabel: 'Describe the animation',
+      promptPlaceholder: 'Try “a calm ocean at sunset” or “a glowing security shield”...',
+      createButton: 'Create animation',
+      downloadButton: 'Download animated SVG',
+      promptHelp: 'Try: shield, ocean, flower, or stars. These built-in scenes run right in your browser.',
+      localNotice: 'This studio uses preset SVG scenes and CSS animation. Your prompt stays in your browser; no AI or external API is used.',
+      outputHint: 'SVG animations can be opened in a modern browser and embedded in websites.',
+      sceneNames: {
+        guardian: 'Guardian shield',
+        ocean: 'Ocean waves',
+        bloom: 'Blooming flower',
+        cosmos: 'Orbiting stars',
+      },
+      generatedMessage: 'Animation ready',
+    },
   },
   fa: {
     brandSubtitle: 'همراه هوشمند امنیت',
@@ -783,6 +816,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       analysis: 'تحلیل تهدید',
       reports: 'گزارش‌های امنیتی',
       knowledge: 'مرکز دانش',
+      animation: 'استودیو انیمیشن',
       history: 'تاریخچه گفتگوها',
       settings: 'تنظیمات و حریم خصوصی',
     },
@@ -1312,6 +1346,24 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       privacyCallNote:
         'هرگز رمز عبور، کد تایید پیامکی (OTP) یا شماره کارت را در مکالمه صوتی بیان نکنید.',
       closePanel: 'بستن پنجره مکالمه صوتی',
+    },
+    animationStudio: {
+      title: 'استودیو انیمیشن',
+      subtitle: 'ایده‌ای کوتاه را به یک فایل SVG متحرک و قابل دانلود تبدیل کنید.',
+      promptLabel: 'انیمیشن را توصیف کنید',
+      promptPlaceholder: 'مثلاً «اقیانوس آرام هنگام غروب» یا «سپر امنیتی درخشان»...',
+      createButton: 'ساخت انیمیشن',
+      downloadButton: 'دانلود SVG متحرک',
+      promptHelp: 'پیشنهادها: سپر، دریا، گل یا ستاره. این صحنه‌های آماده مستقیماً در مرورگر اجرا می‌شوند.',
+      localNotice: 'این استودیو از صحنه‌های SVG و انیمیشن CSS آماده استفاده می‌کند. توضیحات شما در مرورگر می‌ماند و هیچ API خارجی یا هوش مصنوعی استفاده نمی‌شود.',
+      outputHint: 'فایل SVG متحرک را می‌توان در مرورگرهای جدید باز یا در وب‌سایت‌ها جاسازی کرد.',
+      sceneNames: {
+        guardian: 'سپر نگهبان',
+        ocean: 'موج‌های دریا',
+        bloom: 'گل شکوفا',
+        cosmos: 'ستاره‌های مداری',
+      },
+      generatedMessage: 'انیمیشن آماده است',
     },
   },
 };

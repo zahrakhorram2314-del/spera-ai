@@ -5,8 +5,11 @@ export type NavSection =
   | 'analysis'
   | 'reports'
   | 'knowledge'
+  | 'animation'
   | 'history'
   | 'settings';
+
+export type AnimationScene = 'guardian' | 'ocean' | 'bloom' | 'cosmos';
 
 export type AnalysisMode =
   | 'standard'

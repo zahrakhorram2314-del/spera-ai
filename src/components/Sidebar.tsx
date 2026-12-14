@@ -11,6 +11,7 @@ import {
   Settings,
   Shield,
   ShieldCheck,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { SperaLogo } from './SperaLogo';
@@ -61,6 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'analysis', label: t.nav.analysis, icon: <ShieldCheck className="w-4 h-4 shrink-0" /> },
     { id: 'reports', label: t.nav.reports, icon: <FileText className="w-4 h-4 shrink-0" /> },
     { id: 'knowledge', label: t.nav.knowledge, icon: <BookOpen className="w-4 h-4 shrink-0" /> },
+    { id: 'animation', label: t.nav.animation, icon: <Sparkles className="w-4 h-4 shrink-0" /> },
     { id: 'history', label: t.nav.history, icon: <History className="w-4 h-4 shrink-0" /> },
     { id: 'settings', label: t.nav.settings, icon: <Settings className="w-4 h-4 shrink-0" /> },
   ];
