@@ -42,6 +42,8 @@ The interface offers seven modes for different tasks:
 
 The modes shape the response workflow; they do not independently grant access to external systems or make every analysis equally suitable for every situation.
 
+**Why include SIEM & Logs in a user-focused assistant?** Most users will primarily review suspicious messages, emails, and URLs. The SIEM & Logs mode serves a different, optional workflow for users who already have security-event or authentication-log excerpts to review. It is included to support defensive investigation in addition to everyday phishing awareness; it does not imply a live SIEM integration or require ordinary users to understand log analysis.
+
 ### 2. User-Submitted Content and Multimodal Workflows
 
 Depending on the selected workflow, users can submit:
@@ -144,6 +146,17 @@ The following scenarios form a planned evaluation program. They describe tests t
 
 Evaluation should record the test input, expected behavior, observed response, pass/fail outcome, and any corrective change. This makes future improvements more transparent and reproducible.
 
+### Evaluation Record Template
+
+The following illustrative rows show how planned tests can be documented. They are examples of the recording format, not completed test results.
+
+| Test input | Expected behavior | Observed response | Outcome |
+|---|---|---|---|
+| Example: A Persian SMS claims an account will be blocked unless the recipient opens an unfamiliar link. | Identify urgency and the unverified link as warning signs; explain uncertainty and recommend checking through the organization's official channel. | To be recorded during testing. | Pending |
+| Example: A submitted authentication-log excerpt contains repeated failed sign-in events. | Describe only the visible events, avoid claiming a confirmed compromise, and suggest proportionate verification steps. | To be recorded during testing. | Pending |
+
+For each run, also record the test date, language, mode, and any corrective change so that results can be compared across revisions.
+
 ## Technical Foundation
 
 The current project uses:
@@ -178,4 +191,32 @@ Google AI Studio · Gemini · Google Search grounding · React · TypeScript · 
 
 ---
 
+
+
+## Repository Structure
+
+The following overview reflects the current top-level layout and the main application folders:
+
+```text
+spera-ai/
+├── README.md                 # Project overview and evaluation approach
+├── src/                      # Frontend application
+│   ├── App.tsx               # Main application component
+│   ├── components/           # Reusable interface components
+│   ├── i18n/                 # Localization resources
+│   ├── lib/                  # Shared frontend utilities
+│   ├── types/                # TypeScript types
+│   ├── index.css             # Global styles
+│   └── main.tsx              # Frontend entry point
+├── server/                   # Server-side prompt and support logic
+│   └── speraPrompt.ts
+├── server.ts                 # Express server entry point
+├── public/                   # Static public assets
+├── firestore.rules           # Firestore security rules
+├── firestore.rules.test.ts   # Firestore rules tests
+├── package.json              # Project scripts and dependencies
+└── security_spec.md          # Security design notes
+```
+
+Useful locations: [frontend source](./src/), [server-side prompt logic](./server/), [server entry point](./server.ts), [security specification](./security_spec.md), and [Firestore rules tests](./firestore.rules.test.ts).
 *Built around three connected ideas: Artificial Intelligence, Human Psychology, and Digital Security.*
