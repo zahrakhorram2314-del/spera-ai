@@ -1,18 +1,26 @@
+
 ## 🔐 Mana Guard in Action
 
-A visual preview of Mana Guard's interface
-and selected AI-assisted security workflows.
+Explore the real interface and selected AI-powered security workflows of Mana Guard.
 
 ### 01. Main Interface
-![Main Interface](./assets/previews/main-interface.png)
+The main workspace and available AI security modes.
+
+![Mana Guard Main Interface](./assets/previews/main-interface.png)
 
 ### 02. Threat Analysis
-![Threat Analysis](./assets/previews/threat-analysis.png)
+Phishing detection, social engineering analysis, risk assessment, and protective recommendations.
+
+![Mana Guard Threat Analysis](./assets/previews/threat-analysis.png)
 
 ### 03. Calm Advisor
-![Calm Advisor](./assets/previews/calm-advisor.png)
+Human-centered security guidance combining psychological awareness, emotional reassurance, and practical safety recommendations.
+
+![Mana Guard Calm Advisor](./assets/previews/calm-advisor.png)
 
 ### 04. Technical Triage
-![Technical Triage](./assets/previews/technical-triage.png)
+SIEM and security log analysis, evidence-based risk assessment, and investigation recommendations.
 
-[Explore Mana Guard Repository](https://github.com/zahrakhorram2314-del/spera-ai)
+![Mana Guard Technical Triage](./assets/previews/technical-triage.png)
+
+*All screenshots show sample interactions with Mana Guard using illustrative test scenarios.*
