@@ -12,6 +12,41 @@ Its central idea is simple: security guidance should address both the technical 
 
 > Pause before you act. Understand the evidence. Make a safer decision.
 
+
+## 🔐 Mana Guard in Action
+
+Explore the actual interface and selected sample interactions from Mana Guard. The screenshots below show four complementary parts of the application.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>01. Main Interface</strong><br/>
+      The main workspace and available AI security modes.<br/><br/>
+      <img src="./main-interface.png" alt="Mana Guard main interface" width="100%"/>
+    </td>
+    <td width="50%" valign="top">
+      <strong>02. Threat Analysis</strong><br/>
+      A sample phishing assessment with evidence, risk indicators, and protective recommendations.<br/><br/>
+      <img src="./threat-analysis.png" alt="Mana Guard threat analysis sample" width="100%"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>03. Calm Advisor</strong><br/>
+      Human-centered guidance combining psychological awareness with practical safety steps.<br/><br/>
+      <img src="./calm-advisor.png" alt="Mana Guard Calm Advisor sample" width="100%"/>
+    </td>
+    <td width="50%" valign="top">
+      <strong>04. Technical Triage</strong><br/>
+      A sample SIEM and authentication-log assessment with evidence-based investigation recommendations.<br/><br/>
+      <img src="./technical-triage.png" alt="Mana Guard SIEM and log analysis sample" width="100%"/>
+    </td>
+  </tr>
+</table>
+
+*These screenshots show sample interactions using illustrative test scenarios. They are not presented as verified real-world security incidents.*
+
+
 ## Why Mana Guard?
 
 Many digital scams rely on more than technical deception. They may use artificial urgency, intimidation, impersonation, authority, or emotional pressure to make a person act before they have time to verify a request.
