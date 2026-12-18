@@ -254,3 +254,7 @@ spera-ai/
 
 Useful locations: [frontend source](./src/), [server-side prompt logic](./server/), [server entry point](./server.ts), [security specification](./security_spec.md), and [Firestore rules tests](./firestore.rules.test.ts).
 *Built around three connected ideas: Artificial Intelligence, Human Psychology, and Digital Security.*
+
+## Test Cases & Samples
+
+See [TESTS.md](./TESTS.md) for bilingual security regression scenarios, sample triage responses, malware terminology, evaluation criteria, and testing limitations.
