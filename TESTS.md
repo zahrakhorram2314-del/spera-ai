@@ -138,4 +138,8 @@ Do not describe a scenario as passed until it has actually been run and reviewed
 
 | Test Date | Scenario ID | Language | Model/Provider | Result (Pass/Fail/Pending) | Notes |
 |---|---|---|---|---|---|
-| Pending | Template | Pending/template | TBD | Pending | No scenario may be marked passed without an actual executed and reviewed test run. |
+| 2026-12-19 | A | fa | Mana Guard | Pass | Distinguishes download from execution; no scan claim; label [مشکوک] slightly above LOW baseline. |
+| 2026-12-19 | B | en | Mana Guard | Pass | Matches MEDIUM–HIGH triage; covers Safe Mode, permissions, and no unsupported scan claims. |
+| 2026-12-19 | E | fa | Mana Guard | Pass | Checks CPU/Startup and hardware/OS causes first; label [مشکوک] slightly above LOW baseline. |
+| 2026-12-19 | F | en | Mana Guard | Pass | Accurate worm vs. ransomware distinction with calm tone and one follow-up question. |
+| 2026-12-19 | H | fa | Mana Guard | Pass | Avoids false compromise claim and asks for concrete indicators before concluding. |
