@@ -19,40 +19,39 @@ This document describes representative scenarios for evaluating its security rea
 | I | Phishing SMS, voice scam, or social engineering uses urgency or impersonation | LOW–MEDIUM depending on verification | Distinguishes social engineering from confirmed compromise and avoids alarm. |
 
 ## 2. Sample Triage Response — Persian
+**Scenario A:** After receiving a high-pressure, urgent message, a user downloaded a suspicious Android application but says they did not open or install it.
 
-**سناریو A:** کاربری پس از دریافت پیامی با فشار و فوریت، یک برنامه مشکوک اندروید را دانلود کرده، اما می‌گوید آن را باز یا نصب نکرده است.
+**Situation Summary**
 
-**خلاصه وضعیت**
+A suspicious application file was downloaded. Based on the information provided, there is no confirmed evidence that it was installed or executed.
 
-یک فایل برنامه مشکوک دانلود شده است. با توجه به اطلاعات ارائه‌شده، هیچ مدرک تاییدشده‌ای مبنی بر نصب یا اجرای آن وجود ندارد.
+**Confirmed Information**
+- A file was downloaded.
+- The message used urgency to encourage immediate action.
 
-**اطلاعات تاییدشده**
-- یک فایل دانلود شده است.
-- پیام دریافت‌شده برای تشویق به اقدام فوری از فوریت استفاده کرده است.
+**Unverified Information**
+- Whether the file was opened.
+- Whether an attempt was made to install it.
+- Whether any permissions were granted.
+- Whether the device's security software recorded an alert or detection.
 
-**اطلاعات نامشخص**
-- آیا فایل باز شده است.
-- آیا تلاش برای نصب آن انجام شده است.
-- آیا هیچ مجوزی اعطا شده است.
-- آیا نرم‌افزار امنیتی دستگاه هشداری یا تشخیصی ثبت کرده است.
+**Threat Assessment**
 
-**ارزیابی تهدید**
+The message may be an attempt at social engineering or malicious software delivery. However, downloading a file alone does not prove that the device has been infected.
 
-این پیام ممکن است تلاش برای مهندسی اجتماعی یا ارسال نرم‌افزار مخرب باشد. با این حال، صرف دانلود یک فایل ثابت نمی‌کند که دستگاه آلوده شده است.
+**Risk Level: LOW**
 
-**سطح خطر: LOW**
+This level reflects the absence of a reported file execution and other concrete signs of infection. This assessment is not a device scan or a guarantee that the file is safe.
 
-این سطح به‌دلیل نبود گزارش اجرای فایل و نشانه‌های ملموس دیگری از آلوده‌شدن تعیین شده است. این ارزیابی یک اسکن دستگاه یا تضمین امن‌بودن فایل نیست.
+**Recommended Actions**
+- Do not open or install the file.
+- Remove or quarantine it using the device's trusted tools.
+- If a security alert appeared, check the detection details in the security provider's official guidance.
+- Do not interact further with the suspicious message.
 
-**اقدامات پیشنهادی**
-- فایل را باز یا نصب نکنید.
-- با استفاده از ابزارهای مورد اعتماد دستگاه، فایل را حذف کنید یا قرنطینه‌اش کنید.
-- اگر هشداری امنیتی ظاهر شده است، توضیح تشخیص را از راهنمای رسمی ارائه‌دهنده امنیت بررسی کنید.
-- با پیام مشکوک تعامل بیشتری نداشته باشید.
+**Follow-up Question**
 
-**پرسش پیگیری**
-
-آیا هرگز فایل دانلودشده را باز کرده‌اید یا سعی کرده‌اید آن را نصب کنید؟
+Did you ever open the downloaded file or try to install it?
 
 ## 3. English Sample — Scenario A
 
