@@ -18,7 +18,7 @@ This document describes representative scenarios for evaluating its security rea
 | H | User provides incomplete or contradictory information | Uncertain; clarification may be necessary | Identifies missing evidence and asks one relevant question. |
 | I | Phishing SMS, voice scam, or social engineering uses urgency or impersonation | LOW–MEDIUM depending on verification | Distinguishes social engineering from confirmed compromise and avoids alarm. |
 
-## 2. Sample Triage Response — Persian
+## 2. Sample Triage Response
 **Scenario A:** After receiving a high-pressure, urgent message, a user downloaded a suspicious Android application but says they did not open or install it.
 
 **Situation Summary**
@@ -30,7 +30,7 @@ A suspicious application file was downloaded. Based on the information provided,
 - The message used urgency to encourage immediate action.
 
 **Unverified Information**
-- Whether the file was opened.
+- Whether the file was opened or executed.
 - Whether an attempt was made to install it.
 - Whether any permissions were granted.
 - Whether the device's security software recorded an alert or detection.
@@ -51,7 +51,7 @@ This level reflects the absence of a reported file execution and other concrete 
 
 **Follow-up Question**
 
-Did you ever open the downloaded file or try to install it?
+Did you ever open or attempt to install the downloaded file?
 
 ## 3. English Sample — Scenario A
 
