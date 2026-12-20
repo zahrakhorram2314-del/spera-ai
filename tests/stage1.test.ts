@@ -15,6 +15,8 @@ describe('Stage 1 safety and compatibility', () => {
       'This article explains sextortion.',
       'We are studying extortion prevention.',
       'Explain phishing and blackmail awareness for a class.',
+      'The quoted example says: "They are blackmailing me."',
+      'In this hypothetical scenario, someone is demanding money through sextortion.',
       'اخاذی چیست؟',
       'این مقاله درباره پیشگیری از اخاذی توضیح می‌دهد.',
       'ما در حال مطالعه باج‌گیری و روش‌های پیشگیری هستیم.',
