@@ -19,6 +19,9 @@ import {
   detectCalmAdvisorTrigger,
   detectHighStressPhishingSignals,
   detectPotentialSensitiveInput,
+  detectStage1CriticalOverride,
+  shouldUseStage1,
+  buildStage1OutputInstruction,
   detectVoiceCallThreatSignals,
   type SperaAnalysisMode,
   type SperaLanguage,
@@ -177,6 +180,9 @@ const StructuredAnalysisSchema = {
       type: Type.STRING,
       description: 'Short 4-8 word descriptive title for this analysis session.',
     },
+    responseStage: { type: Type.STRING, enum: ['STAGE_1', 'THREAT_INTELLIGENCE'], description: 'Optional additive stage marker; older records may omit it.' },
+    stage1Explanation: { type: Type.STRING, description: 'Optional concise Stage 1 risk explanation.' },
+    stage1Limitations: { type: Type.STRING, description: 'Optional concise Stage 1 verification limitations.' },
   },
   required: [
     'overallStatus',
@@ -431,6 +437,8 @@ async function startServer() {
       mode === 'calm_advisor' || (allowAutoCalm && detectCalmAdvisorTrigger(combinedText));
     const effectiveMode: SperaAnalysisMode =
       autoCalmTriggered && mode === 'standard' ? 'calm_advisor' : mode;
+    const stage1CriticalOverride = detectStage1CriticalOverride(combinedText);
+    const isStage1 = shouldUseStage1(effectiveMode, combinedText);
 
     const localUrlFindings = trimmedUrl ? analyzeUrlStructureLocally(trimmedUrl) : [];
 
@@ -478,7 +486,7 @@ ${trimmedMessage || (trimmedUrl ? 'Please inspect the structural indicators of t
     try {
       const ai = getGeminiClient();
 
-      if (effectiveMode === 'threat_intel') {
+      if (effectiveMode === 'threat_intel' && !isStage1) {
         const response = await callGeminiWithBackoff(ai, {
           model: 'gemini-4-hydrogen',
           contents: { parts },
@@ -570,7 +578,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
       }
 
       let selectedModel =
-        effectiveMode === 'fast_triage' ? 'gemini-3.5-flash-lite' : 'gemini-4-hydrogen';
+        isStage1 ? 'gemini-3.5-flash-lite' : 'gemini-4-hydrogen';
 
       const groundedLookup = shouldRunSearchGroundingForStructured(
         combinedText,
@@ -592,7 +600,9 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
 
       const buildConfig = (modelName: string): Record<string, unknown> => {
         const cfg: Record<string, unknown> = {
-          systemInstruction,
+          systemInstruction: isStage1
+            ? `${systemInstruction}\n\n${buildStage1OutputInstruction(language as SperaLanguage)}`
+            : systemInstruction,
           responseMimeType: 'application/json',
           responseSchema: StructuredAnalysisSchema,
         };
@@ -637,6 +647,26 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
         });
       }
 
+      if (isStage1) {
+        structured.responseStage = 'STAGE_1';
+        structured.stage1Explanation = typeof structured.stage1Explanation === 'string' ? structured.stage1Explanation : typeof structured.overallStatus === 'string' ? structured.overallStatus : '';
+        structured.stage1Limitations = typeof structured.stage1Limitations === 'string' ? structured.stage1Limitations : typeof structured.uncertaintyNote === 'string' ? structured.uncertaintyNote : '';
+      }
+      if (stage1CriticalOverride) {
+        structured.riskLevel = 'CRITICAL';
+        structured.responseStage = 'STAGE_1';
+        structured.stage1Explanation = language === 'fa'
+          ? 'این یک وضعیت ایمنی فوری است. تهدید یا اخاذی گزارش‌شده را جدی بگیرید؛ تقصیر شما نیست و لازم نیست به درخواست تهدیدکننده پاسخ دهید.'
+          : 'This is an urgent safety situation. Treat the reported threat or extortion seriously; this is not your fault, and you do not need to respond to the threatener.';
+        structured.stage1Limitations = language === 'fa'
+          ? 'اعتبار هویت تهدیدکننده یا توانایی او برای اجرای تهدید از این پیام به‌تنهایی قابل تأیید نیست.'
+          : 'The threatener’s identity and ability to carry out the threat cannot be verified from this input alone.';
+        structured.recommendedActions = language === 'fa'
+          ? ['پیام‌ها، شناسه فرستنده و زمان‌ها را بدون ویرایش نگه دارید؛ مدرک را حذف نکنید.', 'با فرد مورد اعتماد یا مرجع رسمی مناسب تماس بگیرید؛ اگر خطر فیزیکی فوری وجود دارد به محل امن بروید و با خدمات اضطراری محلی تماس بگیرید.', 'پول، رمز، کد تأیید یا تصویر خصوصی ارسال نکنید و با تهدیدکننده مقابله نکنید.']
+          : ['Preserve the original messages, sender identifiers, and timestamps; do not delete or edit the evidence.', 'Contact a trusted person or appropriate official support; if physical danger is immediate, move to safety and contact local emergency services.', 'Do not send money, passwords, verification codes, or private images, and do not confront the threatener.'];
+        structured.whySuspicious = Array.isArray(structured.whySuspicious) ? structured.whySuspicious : [];
+        structured.calmModeTriggered = true;
+      }
       if (autoCalmTriggered) {
         structured.calmModeTriggered = true;
       }
