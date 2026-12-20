@@ -134,7 +134,7 @@ export function detectStage1CriticalOverride(text: string): boolean {
     /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i,
     /\bwithin\s+\d+\s+(?:minutes?|hours?|days?)\s+(?:or\s+else|otherwise)\b/i,
     /\bby\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow)\s+or\s+else\b/i,
-    /(?:اخاذی|باج.?گیری|تهدید به انتشار|تهدید جانی|تهدید فیزیکی|تهدید به آسیب|مهلت تهدیدآمیز|تهدید کرده.*(?:آسیب|منتشر|افشا|پول))/i,
+    /(?:در حال اخاذی|از من اخاذی|تهدید به اخاذی|از من باج.?گیری|تهدید به انتشار|تهدید جانی|تهدید فیزیکی|تهدید به آسیب|مهلت تهدیدآمیز|تهدید کرده.*(?:آسیب|منتشر|افشا|پول))/i,
   ];
   return patterns.some((pattern) => pattern.test(lower));
 }
