@@ -42,6 +42,26 @@ describe('Stage 1 safety and compatibility', () => {
     assert.match(buildStage1OutputInstruction('en'), /Preserve evidence before disruptive action/);
     assert.match(buildStage1OutputInstruction('fa'), /STAGE 1/);
   });
+  it('routes the exact conversational Telegram sextortion report to CRITICAL Stage 1', () => {
+    const sample = 'توی تلگرام یکی بهم پیام داده و عکسای خصوصیم رو تهدید می‌کنه پخش کنه... ۲ ساعت... ۵ میلیون';
+    assert.equal(detectStage1CriticalOverride(sample), true, sample);
+    assert.equal(shouldUseStage1('universal', sample), true, sample);
+    assert.equal(getStage1RiskLabel('CRITICAL', 'fa').label, 'بحرانی');
+  });
+  it('excludes educational, hypothetical, and quoted extortion examples in Persian and English', () => {
+    const samples = [
+      'What is sextortion? Explain the term for a class.',
+      'A hypothetical example: someone threatens to leak private photos unless money is paid.',
+      'The quoted message says: "They are blackmailing me and will publish my private photos."',
+      'اخاذی چیست و چرا تهدید به انتشار عکس خصوصی خطرناک است؟',
+      'در یک سناریوی فرضی، فردی تهدید می‌کند عکس خصوصی را منتشر کند و پول می‌خواهد.',
+      'مثال آموزشی: «یکی بهم پیام داده و عکسای خصوصیم رو تهدید می‌کنه پخش کنه، ۲ ساعت وقت دارم و ۵ میلیون می‌خواد».',
+    ];
+    for (const sample of samples) {
+      assert.equal(detectStage1CriticalOverride(sample), false, sample);
+      assert.equal(shouldUseStage1('universal', sample), false, sample);
+    }
+  });
   it('separates Stage 1 from ordinary Threat Intelligence routing', () => {
     assert.equal(shouldUseStage1('threat_intel','They are blackmailing me'),true);
     assert.equal(shouldUseStage1('threat_intel','Research the latest public CVE advisory'),false);
