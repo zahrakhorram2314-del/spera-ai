@@ -33,6 +33,10 @@ export interface TechnicalIndicatorFinding {
 }
 
 export interface StructuredAnalysis {
+  /** Optional additive metadata; absent on legacy history records. */
+  responseStage?: 'STAGE_1' | 'THREAT_INTELLIGENCE';
+  stage1Explanation?: string;
+  stage1Limitations?: string;
   overallStatus: string;
   riskLevel: RiskLevel;
   calmModeTriggered: boolean;
