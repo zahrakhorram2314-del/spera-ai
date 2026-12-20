@@ -130,6 +130,14 @@ When language and message details provide relevant clues, Mana Guard may offer r
 
 The application supports structured security assessments, including risk classification, observable evidence, psychological manipulation indicators, technical indicators, recommended actions, and uncertainty notes. Users can save eligible reports, export conversation content, and provide feedback on whether an answer was helpful or needs improvement.
 
+### 8. Quick Suspicious SMS Analysis
+
+A streamlined SMS triage workflow specification featuring four predefined social-engineering scenarios, short free-text input, and an initial evidence-based assessment.
+
+See [Quick Suspicious SMS Analysis](./docs/quick-sms-analysis.md) for the workflow, analysis limitations, and privacy safeguards.
+
+*Implementation status: Feature specification; interface implementation pending verification.*
+
 ## Research and Design Approach
 
 I approached Mana Guard as an exploratory, human-centered design project. Rather than beginning with technical features alone, I started with a practical question:
