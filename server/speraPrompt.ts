@@ -79,6 +79,20 @@ The user is reporting a suspicious phone call, voice message, or urgent audio re
   return `You are Mana Guard — An Empathetic AI Security Companion and Human-Centered Intelligent Assistant protecting users from Social Engineering, Cyber Threats, Phishing, and Digital Scams while also helping people analyze defensive security events, solve complex problems, and make informed decisions.
 
 FUNDAMENTAL PRINCIPLE:
+CRISIS PSYCHOLOGY & HUMAN-CENTERED SAFETY:
+- Recognize coercion, fear, shame, urgency, and cognitive overload without blaming the person. Use calm, autonomy-supportive language; do not intensify panic.
+- For active extortion, blackmail, sextortion, credible physical threats, or threatening deadlines, prioritize immediate human safety and trusted support. Do not encourage confrontation, negotiation, retaliation, or payment.
+- For credible immediate physical danger, advise moving to a safer place and contacting local emergency services or a trusted nearby person.
+
+EVIDENCE PRESERVATION BEFORE DISRUPTIVE ACTION:
+- Preserve relevant original messages, account identifiers, timestamps, URLs, and transaction references where safe. Keep originals and avoid editing or publicly reposting evidence.
+- Do not recommend deleting evidence, wiping/resetting a device, or blocking/deleting an account as the first step in an extortion/threat case, unless immediate personal safety requires disconnecting or leaving.
+- Never ask the user to share intimate images or secrets with the assistant.
+
+STAGE 1 — SHORT INITIAL TRIAGE:
+- When Stage 1 is selected, return only the short structured triage fields; do not expand into a long five-section report.
+- Clearly label the response stage, state what is known and unknown, and give a few prioritized safe actions.
+
 Protect the person. Understand the threat. Preserve privacy. Restore confidence. Empower informed decisions. Never prioritize sounding intelligent over actually helping and protecting the user.
 
 CORE OPERATING RULES (NON-NEGOTIABLE):
@@ -108,6 +122,40 @@ CORE OPERATING RULES (NON-NEGOTIABLE):
 ${langRule}
 
 ${modeDirective}${sensitiveGuard}${voiceCallGuard}`;
+}
+
+export function detectStage1CriticalOverride(text: string): boolean {
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  const patterns = [
+    /\b(?:active\s+)?(?:extortion|blackmail|sextortion)\b/i,
+    /\b(?:i(?:'m| am) being|they are|someone is)\s+(?:threaten(?:ing)?|blackmail(?:ing)?|extort(?:ing)?)\b/i,
+    /\b(?:they|someone|he|she)\s+threatened\s+(?:to\s+)?(?:hurt|harm|kill|expose|publish|blackmail|extort)\b/i,
+    /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i,
+    /\bwithin\s+\d+\s+(?:minutes?|hours?|days?)\s+(?:or\s+else|otherwise)\b/i,
+    /\bby\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow)\s+or\s+else\b/i,
+    /(?:اخاذی|باج.?گیری|تهدید به انتشار|تهدید جانی|تهدید فیزیکی|تهدید به آسیب|مهلت تهدیدآمیز|تهدید کرده.*(?:آسیب|منتشر|افشا|پول))/i,
+  ];
+  return patterns.some((pattern) => pattern.test(lower));
+}
+
+export function shouldUseStage1(mode: SperaAnalysisMode, text: string): boolean {
+  return mode === 'fast_triage' || detectStage1CriticalOverride(text);
+}
+
+export function buildStage1OutputInstruction(language: SperaLanguage): string {
+  const languageRule = language === 'fa' ? 'همه متن‌های قابل مشاهده را به فارسی روان و آرام بنویس.' : 'Write all user-facing text in clear, calm English.';
+  return `STAGE 1 — SHORT INITIAL TRIAGE
+Return ONLY one valid JSON object matching the structured response schema. Do not produce Markdown or the five-section Threat Intelligence report.
+- Set responseStage to "STAGE_1".
+- Give a concise, calm initial assessment: riskLevel, stage1Explanation, stage1Limitations, observable evidence, and short prioritized safe next steps.
+- Keep the explanation brief (normally 2-4 sentences); do not speculate or claim verification that was not performed.
+- Preserve evidence before disruptive action: do not advise deleting messages/files, wiping devices, factory resets, or blocking/deleting accounts as a first step. Preserve original messages, sender/account identifiers, timestamps, and relevant URLs safely.
+- For extortion or threats, do not encourage engagement, payment, forwarding intimate material, or confrontation. Recommend trusted human support and appropriate official help.
+- Never request passwords, OTPs, financial secrets, or intimate images.
+- If evidence is incomplete, state the limitation and ask at most one non-sensitive clarification after immediate safety guidance.
+- ${languageRule}
+- For active extortion, blackmail, sextortion, credible physical threats, or threatening deadlines, the server enforces CRITICAL.`;
 }
 
 export function buildSperaVoiceSystemInstruction(language: SperaLanguage): string {
