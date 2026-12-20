@@ -79,6 +79,7 @@ export interface TranslationBundle {
   }>;
   analysis: {
     riskLabels: Record<RiskLevel, { label: string; summary: string }>;
+    stage1RiskLabels: Record<RiskLevel, { label: string; summary: string }>;
     calmBannerTitle: string;
     calmDefaultMessage: string;
     calmTrustedSupport: string;
@@ -235,6 +236,11 @@ export interface TranslationBundle {
     privacyCallNote: string;
     closePanel: string;
   };
+}
+
+export function getStage1RiskLabel(risk: RiskLevel, language: Language): { label: string; summary: string } {
+  const analysis = TRANSLATIONS[language].analysis;
+  return analysis.stage1RiskLabels?.[risk] ?? analysis.riskLabels[risk];
 }
 
 export const TRANSLATIONS: Record<Language, TranslationBundle> = {
@@ -403,6 +409,13 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         SUSPICIOUS: { label: 'SUSPICIOUS', summary: 'Some concerning indicators detected — verify independently' },
         HIGH: { label: 'HIGH', summary: 'Multiple strong indicators of potential malicious activity' },
         CRITICAL: { label: 'CRITICAL', summary: 'Evidence suggests immediate protective action may be necessary' },
+      },
+      stage1RiskLabels: {
+        NONE: { label: 'GUIDANCE', summary: 'General guidance; no active threat identified' },
+        LOW: { label: 'LOW', summary: 'No significant warning indicators identified in the available evidence' },
+        SUSPICIOUS: { label: 'SUSPICIOUS', summary: 'Pause and verify independently before acting' },
+        HIGH: { label: 'HIGH', summary: 'Strong warning indicators; take protective steps' },
+        CRITICAL: { label: 'CRITICAL', summary: 'Urgent safety situation; prioritize immediate protection and trusted support' },
       },
       calmBannerTitle: 'Calm Advisor Mode Active',
       calmDefaultMessage:
@@ -941,6 +954,13 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         SUSPICIOUS: { label: 'مشکوک', summary: 'نشانه‌هایی نیازمند راستی‌آزمایی مستقل مشاهده شد' },
         HIGH: { label: 'پرخطر', summary: 'نشانه‌های متعدد و قوی از احتمال فریب یا سوءاستفاده' },
         CRITICAL: { label: 'بحرانی', summary: 'شواهد نشان می‌دهد اقدام محافظتی فوری ممکن است لازم باشد' },
+      },
+      stage1RiskLabels: {
+        NONE: { label: 'راهنمایی', summary: 'راهنمایی عمومی؛ تهدید فعالی شناسایی نشد' },
+        LOW: { label: 'کم‌خطر', summary: 'در شواهد موجود نشانه هشدار معناداری دیده نشد' },
+        SUSPICIOUS: { label: 'مشکوک', summary: 'پیش از اقدام، مکث کنید و مستقل راستی‌آزمایی کنید' },
+        HIGH: { label: 'پرخطر', summary: 'نشانه‌های هشدار قوی وجود دارد؛ اقدامات محافظتی را انجام دهید' },
+        CRITICAL: { label: 'بحرانی', summary: 'وضعیت ایمنی فوری است؛ محافظت و دریافت حمایت مطمئن را در اولویت بگذارید' },
       },
       calmBannerTitle: 'حالت مشاور آرام فعال است',
       calmDefaultMessage:
