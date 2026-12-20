@@ -134,13 +134,13 @@ export function detectStage1CriticalOverride(text: string): boolean {
   const enLeak = /\b(?:threaten(?:ing|ed)?|or else|otherwise|unless)\b.{0,100}\b(?:leak|publish|expose|release|share)\b|\b(?:leak|publish|expose|release|share)\b.{0,60}\b(?:my|your|private|intimate)\s+(?:photos?|images?|videos?)\b/i.test(value);
   const enDemand = /\b(?:pay|payment|money|cash|ransom|bitcoin|crypto|transfer|wire|send)\b/i.test(value);
   const enDeadline = /\b(?:within\s+\d+\s+(?:minutes?|hours?|days?)|by\s+(?:today|tonight|tomorrow))\b/i.test(value);
-  const enIncident = enTarget && enPrivate && enLeak && (enDemand || enDeadline);
-  const faPrivate = /(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)(?:ای|های|ها)?\s*(?:خصوصی|شخصی|صمیمی)(?:م|ام|ات)?|(?:خصوصی|شخصی|صمیمی)(?:م|ام|ات)?\s*(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)/i.test(value);
+  const enIncident = (enTarget && enPrivate && enLeak && (enDemand || enDeadline)) || (/\b(?:sextortion|extortion|blackmail)\b/i.test(value) && enDemand);
+  const faPrivate = /(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)(?:ای|های|ها|هایم|هایمان)?\s*(?:خصوصی|شخصی|صمیمی)?(?:م|ام|ات)?|(?:خصوصی|شخصی|صمیمی)(?:م|ام|ات)?\s*(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)/i.test(value);
   const faLeak = /(?:تهدید|تهدیدم|تهدید می\s*(?:کنه|کند|کنند)|می\s*(?:خواد|خواهد)|اگر|اگه|وگرنه).{0,100}(?:پخش|منتشر|افشا)|(?:پخش|منتشر|افشا).{0,70}(?:عکس|تصویر|فیلم|ویدئو|ویدیو|خصوصی)/i.test(value);
-  const faTarget = /(?:یکی|یک نفر|کسی|فردی|یه نفر|شخصی).{0,70}(?:بهم|به من|تهدیدم|تهدید می\s*(?:کنه|کند)|پیام داده)|(?:بهم|به من).{0,45}(?:تهدید|پیام داده|میگه|می\s*گه)/i.test(value);
+  const faTarget = /(?:یکی|یک نفر|کسی|فردی|یه نفر|شخصی).{0,70}(?:بهم|به من|تهدیدم|تهدید می\s*(?:کنه|کند)|پیام داده)|(?:بهم|به من).{0,45}(?:تهدید|پیام داده|میگه|می\s*گه)|(?:از من|ازم)\s*(?:اخاذی|باج\s*گیری)/i.test(value);
   const faDemand = /(?:پول|مبلغ|میلیون|تومن|تومان|واریز|پرداخت|باج)/i.test(value);
   const faDeadline = /(?:\d+|[۰-۹]+)\s*(?:ساعت|دقیقه|روز)|(?:تا|ظرف|مهلت).{0,25}(?:امروز|امشب|فردا|\d+|[۰-۹]+\s*(?:ساعت|دقیقه|روز))|فوری|ضرب.?الاجل/i.test(value);
-  const faIncident = faPrivate && faLeak && faTarget && (faDemand || faDeadline);
+  const faIncident = (faPrivate && faLeak && faTarget && (faDemand || faDeadline)) || (/(?:اخاذی|باج\s*گیری)/i.test(value) && faTarget && (faDemand || faDeadline));
   const otherCritical = /(?:تهدید جانی|تهدید فیزیکی|تهدید به آسیب|تهدید کرده.*آسیب)/i.test(value) || /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i.test(value);
   return enIncident || faIncident || otherCritical;
 }
