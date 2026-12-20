@@ -130,8 +130,8 @@ export function detectStage1CriticalOverride(text: string): boolean {
   const extortionTerms = /\b(?:extortion|blackmail|blackmailing|sextortion|extorting)\b/i.test(text) ||
     /(?:اخاذی|باج.?گیری|تهدید به انتشار خصوصی|تهدید به افشای اطلاعات)/i.test(text);
 
-  const educationalContext = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational)\b/i.test(text) ||
-    /(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق)/i.test(text);
+  const educationalContext = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational|example|hypothetical|fictional|quote|quoted|scenario|textbook)\b/i.test(text) ||
+    /(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق|مثال|فرضی|نقل.?قول|سناریو|کتاب درسی)/i.test(text);
 
   const firstPersonActiveTargeting = /\b(?:they(?:'re| are)|someone is|he is|she is|my .* is)\s+(?:blackmailing|extorting|threatening)\s+(?:me|my|us|my family)\b/i.test(text) ||
     /\b(?:i(?:'m| am) being)\s+(?:blackmailed|extorted|threatened)\b/i.test(text) ||
@@ -151,12 +151,12 @@ export function detectStage1CriticalOverride(text: string): boolean {
     (!educationalContext || firstPersonActiveTargeting);
 
   const otherCriticalPatterns = [
-    /\b(?:i(?:'m| am) being|they are|someone is)\s+(?:threaten(?:ing)?|blackmail(?:ing)?|extort(?:ing)?)\b/i,
+    /\b(?:i(?:'m| am) being|they are|someone is)\s+threaten(?:ing)?\b/i,
     /\b(?:they|someone|he|she)\s+threatened\s+(?:to\s+)?(?:hurt|harm|kill|expose|publish|blackmail|extort)\b/i,
     /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i,
     /\bwithin\s+\d+\s+(?:minutes?|hours?|days?)\s+(?:or\s+else|otherwise)\b/i,
     /\bby\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow)\s+or\s+else\b/i,
-    /(?:در حال اخاذی|از من اخاذی|تهدید به اخاذی|از من باج.?گیری|تهدید به انتشار|تهدید جانی|تهدید فیزیکی|تهدید به آسیب|مهلت تهدیدآمیز|تهدید کرده.*(?:آسیب|منتشر|افشا|پول))/i,
+    /(?:تهدید جانی|تهدید فیزیکی|تهدید به آسیب|تهدید کرده.*آسیب)/i,
   ];
 
   return activeExtortionIncident || otherCriticalPatterns.some((pattern) => pattern.test(text));
