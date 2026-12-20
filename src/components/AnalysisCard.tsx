@@ -87,12 +87,15 @@ export function getRiskStyle(risk: RiskLevel) {
 }
 
 export function buildStage1PlainCopyText(riskLabel: { label: string }, structured: NonNullable<ChatMessage['structured']>, labels: { uncertaintyTitle: string; whySuspicious: string; recommendedActions: string }): string {
+  const evidence = structured.whySuspicious ?? [];
+  const actions = structured.recommendedActions ?? [];
+  const limitations = structured.stage1Limitations || structured.uncertaintyNote || '';
   return [
-    `[${riskLabel.label}] ${structured.stage1Explanation || structured.overallStatus}`,
-    structured.stage1Limitations ? `${labels.uncertaintyTitle}: ${structured.stage1Limitations}` : '',
-    '', `${labels.whySuspicious}:`, ...(structured.whySuspicious || []).map((item) => `- ${item}`),
-    '', `${labels.recommendedActions}:`, ...(structured.recommendedActions || []).map((item, index) => `${index + 1}. ${item}`),
-  ].filter((line) => line !== '').join('\n');
+    `[${riskLabel.label}] ${structured.stage1Explanation || structured.overallStatus || ''}`,
+    ...(evidence.length ? ['', `${labels.whySuspicious}:`, ...evidence.map((item) => `- ${item}`)] : []),
+    ...(actions.length ? ['', `${labels.recommendedActions}:`, ...actions.map((item, index) => `${index + 1}. ${item}`)] : []),
+    ...(limitations ? ['', `${labels.uncertaintyTitle}: ${limitations}`] : []),
+  ].join('\n');
 }
 
 export const AnalysisCard: React.FC<AnalysisCardProps> = ({
@@ -160,6 +163,21 @@ export const AnalysisCard: React.FC<AnalysisCardProps> = ({
     }
   };
 
+  if (isStage1 && s) {
+    const evidence = s.whySuspicious ?? [];
+    const actions = s.recommendedActions ?? [];
+    const limitations = s.stage1Limitations || s.uncertaintyNote || '';
+    return (
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold ${riskStyle.bg} ${riskStyle.border} ${riskStyle.text} ${riskStyle.badgeAnim}`}>{riskStyle.icon}<span>{riskMeta.label}</span><span aria-hidden="true">·</span><span className="font-normal">{riskMeta.summary}</span></div>
+        <p className="text-sm sm:text-[15px] text-[#101426] leading-relaxed font-medium">{s.stage1Explanation || s.overallStatus || ''}</p>
+        {evidence.length > 0 && <section className="space-y-2"><h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t.analysis.whySuspicious}</h4><ul className="space-y-1.5">{evidence.map((item, idx) => <li key={idx} className="text-sm text-[#101426] leading-relaxed">• {item}</li>)}</ul></section>}
+        {actions.length > 0 && <section className="rounded-xl bg-[#F5F6FA] p-4 space-y-2.5 border border-slate-200/70"><h4 className="text-xs font-semibold text-[#101426] uppercase tracking-wider">{t.analysis.recommendedActions}</h4><ol className="space-y-2">{actions.map((action, idx) => <li key={idx} className="flex items-start gap-2.5 text-sm text-[#101426] leading-relaxed"><span className="w-5 h-5 rounded-md bg-white border border-slate-200 text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">{idx + 1}</span><span>{action}</span></li>)}</ol></section>}
+        {limitations && <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5 leading-relaxed"><span className="font-semibold">{t.analysis.uncertaintyTitle}: </span>{limitations}</div>}
+        <button type="button" onClick={handleCopy} className="self-start inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">{copied ? t.analysis.copied : t.analysis.copyResponse}</button>
+      </div>
+    );
+  }
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-5">
       {/* Calm Advisor Mode Banner */}
