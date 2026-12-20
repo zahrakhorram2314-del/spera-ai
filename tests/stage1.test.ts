@@ -9,14 +9,38 @@ describe('Stage 1 safety and compatibility', () => {
     const cases = [['LOW','LOW','کم‌خطر'],['SUSPICIOUS','SUSPICIOUS','مشکوک'],['HIGH','HIGH','پرخطر'],['CRITICAL','CRITICAL','بحرانی']] as const;
     for (const [risk,en,fa] of cases) { assert.equal(getStage1RiskLabel(risk,'en').label,en); assert.equal(getStage1RiskLabel(risk,'fa').label,fa); }
   });
-  it('forces extortion and threatening deadlines into Stage 1 and preserves evidence first', () => {
-    assert.equal(detectStage1CriticalOverride('Someone is demanding money through sextortion.'),true);
-    assert.equal(detectStage1CriticalOverride('They threatened to expose me by tonight or else.'),true);
-    assert.match(buildStage1OutputInstruction('en'),/Preserve evidence before disruptive action/);
-    assert.match(buildStage1OutputInstruction('fa'),/STAGE 1/);
+  it('detects active extortion incidents but rejects educational and definitional mentions', () => {
+    const negativeCases = [
+      'What is blackmail?',
+      'This article explains sextortion.',
+      'We are studying extortion prevention.',
+      'Explain phishing and blackmail awareness for a class.',
+      'اخاذی چیست؟',
+      'این مقاله درباره پیشگیری از اخاذی توضیح می‌دهد.',
+      'ما در حال مطالعه باج‌گیری و روش‌های پیشگیری هستیم.',
+    ];
+    for (const sample of negativeCases) {
+      assert.equal(detectStage1CriticalOverride(sample), false, sample);
+      assert.equal(shouldUseStage1('universal', sample), false, sample);
+    }
+  });
+  it('forces active extortion into Stage 1 in English and Persian, including Universal mode', () => {
+    const positiveCases = [
+      'Someone is demanding money through sextortion.',
+      'They are blackmailing me and demanding payment or they will publish my private photos.',
+      'This is sextortion: pay me by tonight or I will expose your private images.',
+      'از من اخاذی می‌کند و تهدید کرده اگر پول ندهم عکس‌هایم را منتشر می‌کند.',
+      'یک نفر تهدیدم کرده اگر تا امشب پول واریز نکنم فیلم خصوصی‌ام را منتشر می‌کند.',
+    ];
+    for (const sample of positiveCases) {
+      assert.equal(detectStage1CriticalOverride(sample), true, sample);
+      assert.equal(shouldUseStage1('universal', sample), true, sample);
+    }
+    assert.equal(shouldUseStage1('fast_triage', 'Check this message'), true);
+    assert.match(buildStage1OutputInstruction('en'), /Preserve evidence before disruptive action/);
+    assert.match(buildStage1OutputInstruction('fa'), /STAGE 1/);
   });
   it('separates Stage 1 from ordinary Threat Intelligence routing', () => {
-    assert.equal(shouldUseStage1('fast_triage','Check this message'),true);
     assert.equal(shouldUseStage1('threat_intel','They are blackmailing me'),true);
     assert.equal(shouldUseStage1('threat_intel','Research the latest public CVE advisory'),false);
   });
