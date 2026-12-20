@@ -126,9 +126,31 @@ ${modeDirective}${sensitiveGuard}${voiceCallGuard}`;
 
 export function detectStage1CriticalOverride(text: string): boolean {
   if (!text) return false;
-  const lower = text.toLowerCase();
-  const patterns = [
-    /\b(?:active\s+)?(?:extortion|blackmail|sextortion)\b/i,
+
+  const extortionTerms = /\b(?:extortion|blackmail|blackmailing|sextortion|extorting)\b/i.test(text) ||
+    /(?:اخاذی|باج.?گیری|تهدید به انتشار خصوصی|تهدید به افشای اطلاعات)/i.test(text);
+
+  const educationalContext = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational)\b/i.test(text) ||
+    /(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق)/i.test(text);
+
+  const firstPersonActiveTargeting = /\b(?:they(?:'re| are)|someone is|he is|she is|my .* is)\s+(?:blackmailing|extorting|threatening)\s+(?:me|my|us|my family)\b/i.test(text) ||
+    /\b(?:i(?:'m| am) being)\s+(?:blackmailed|extorted|threatened)\b/i.test(text) ||
+    /(?:از من اخاذی می(?:کند|کنند)|ازم اخاذی می(?:کند|کنند)|از من باج.?گیری می(?:کند|کنند)|تهدیدم کرده|تهدید کرده(?:اند)? که.*(?:عکس|فیلم|اطلاعات).*(?:منتشر|افشا))/i.test(text);
+
+  const coercionOrLeakDemand = /\b(?:demand(?:ing)?|pay(?: me)?|send|transfer|wire)\s+(?:me\s+)?(?:money|payment|cash|bitcoin|crypto|ransom)\b/i.test(text) ||
+    /\b(?:pay|send|transfer)\b.{0,45}\b(?:or else|otherwise|unless)\b/i.test(text) ||
+    /\b(?:threaten(?:ing)?|threatened)\b.{0,70}\b(?:leak|publish|expose|release|share)\b.{0,50}\b(?:photo|image|video|data|information|secret|messages?)\b/i.test(text) ||
+    /\b(?:leak|publish|expose|release)\b.{0,50}\b(?:my|your|private|intimate)\s+(?:photo|image|video|data|information)\b/i.test(text) ||
+    /(?:پول(?:ی)? (?:بده|بدید|واریز کن|پرداخت کن)|پرداخت کن|باج می.?خواهد|اگر.{0,35}(?:پول|مبلغ).{0,25}(?:نده|واریز نکن|پرداخت نکن).{0,45}(?:منتشر|افشا)|(?:عکس|فیلم|اطلاعات).{0,45}(?:منتشر|افشا).{0,35}(?:می.?کنم|می.?کند|خواهد کرد)|مهلت.{0,25}(?:پول|انتشار|افشا))/i.test(text);
+
+  const threateningDeadline = /\b(?:within\s+\d+\s+(?:minutes?|hours?|days?)|by\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow))\s+(?:or else|otherwise)\b/i.test(text) ||
+    /(?:تا (?:امروز|امشب|فردا|\d+ دقیقه|\d+ ساعت)|مهلت نهایی).{0,35}(?:وگرنه|اگر نه|در غیر این صورت)/i.test(text);
+
+  const activeExtortionIncident = extortionTerms &&
+    (firstPersonActiveTargeting || coercionOrLeakDemand || threateningDeadline) &&
+    (!educationalContext || firstPersonActiveTargeting);
+
+  const otherCriticalPatterns = [
     /\b(?:i(?:'m| am) being|they are|someone is)\s+(?:threaten(?:ing)?|blackmail(?:ing)?|extort(?:ing)?)\b/i,
     /\b(?:they|someone|he|she)\s+threatened\s+(?:to\s+)?(?:hurt|harm|kill|expose|publish|blackmail|extort)\b/i,
     /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i,
@@ -136,7 +158,8 @@ export function detectStage1CriticalOverride(text: string): boolean {
     /\bby\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow)\s+or\s+else\b/i,
     /(?:در حال اخاذی|از من اخاذی|تهدید به اخاذی|از من باج.?گیری|تهدید به انتشار|تهدید جانی|تهدید فیزیکی|تهدید به آسیب|مهلت تهدیدآمیز|تهدید کرده.*(?:آسیب|منتشر|افشا|پول))/i,
   ];
-  return patterns.some((pattern) => pattern.test(lower));
+
+  return activeExtortionIncident || otherCriticalPatterns.some((pattern) => pattern.test(text));
 }
 
 export function shouldUseStage1(mode: SperaAnalysisMode, text: string): boolean {
