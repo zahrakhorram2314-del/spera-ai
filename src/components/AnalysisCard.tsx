@@ -25,6 +25,7 @@ import {
   GuidedBreathingWidget,
   resolveBreathingReason,
 } from './GuidedBreathingWidget';
+import { getStage1RiskLabel } from '../i18n/translations';
 import type { TranslationBundle } from '../i18n/translations';
 import type { ChatMessage, RiskLevel } from '../types/spera';
 
@@ -85,6 +86,15 @@ export function getRiskStyle(risk: RiskLevel) {
   }
 }
 
+export function buildStage1PlainCopyText(riskLabel: { label: string }, structured: NonNullable<ChatMessage['structured']>, labels: { uncertaintyTitle: string; whySuspicious: string; recommendedActions: string }): string {
+  return [
+    `[${riskLabel.label}] ${structured.stage1Explanation || structured.overallStatus}`,
+    structured.stage1Limitations ? `${labels.uncertaintyTitle}: ${structured.stage1Limitations}` : '',
+    '', `${labels.whySuspicious}:`, ...(structured.whySuspicious || []).map((item) => `- ${item}`),
+    '', `${labels.recommendedActions}:`, ...(structured.recommendedActions || []).map((item, index) => `${index + 1}. ${item}`),
+  ].filter((line) => line !== '').join('\n');
+}
+
 export const AnalysisCard: React.FC<AnalysisCardProps> = ({
   t,
   message,
@@ -101,7 +111,9 @@ export const AnalysisCard: React.FC<AnalysisCardProps> = ({
 
   const s = message.structured;
   const risk: RiskLevel = s?.riskLevel || message.riskLevel || 'NONE';
-  const riskMeta = t.analysis.riskLabels[risk];
+  const isStage1 = s?.responseStage === 'STAGE_1';
+  const language = t.analysis.riskLabels.CRITICAL.label === 'بحرانی' ? 'fa' : 'en';
+  const riskMeta = isStage1 ? getStage1RiskLabel(risk, language) : t.analysis.riskLabels[risk];
   const riskStyle = getRiskStyle(risk);
   const autoBreathingReason = resolveBreathingReason(
     message,
@@ -113,6 +125,7 @@ export const AnalysisCard: React.FC<AnalysisCardProps> = ({
     (autoBreathingReason !== null || risk === 'HIGH' || risk === 'CRITICAL');
 
   const buildPlainCopyText = () => {
+    if (isStage1 && s) return buildStage1PlainCopyText(getStage1RiskLabel(risk, language), s, { uncertaintyTitle: t.analysis.uncertaintyTitle, whySuspicious: t.analysis.whySuspicious, recommendedActions: t.analysis.recommendedActions });
     if (message.markdown) return message.markdown;
     if (!s) return message.content;
     const lines = [
@@ -220,8 +233,9 @@ export const AnalysisCard: React.FC<AnalysisCardProps> = ({
         </div>
 
         <p className="text-sm sm:text-[15px] text-[#101426] leading-relaxed font-medium">
-          {s ? s.overallStatus : ''}
+          {s ? (isStage1 ? s.stage1Explanation || s.overallStatus : s.overallStatus) : ''}
         </p>
+        {isStage1 && s?.stage1Limitations && <p className="text-xs text-slate-500 leading-relaxed">{s.stage1Limitations}</p>}
       </div>
 
       {/* Document Summary if file attached */}
