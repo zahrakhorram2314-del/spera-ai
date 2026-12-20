@@ -126,42 +126,24 @@ ${modeDirective}${sensitiveGuard}${voiceCallGuard}`;
 
 export function detectStage1CriticalOverride(text: string): boolean {
   if (!text) return false;
-
-  const extortionTerms = /\b(?:extortion|blackmail|blackmailing|sextortion|extorting)\b/i.test(text) ||
-    /(?:اخاذی|باج.?گیری|تهدید به انتشار خصوصی|تهدید به افشای اطلاعات)/i.test(text);
-
-  const educationalContext = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational|example|hypothetical|fictional|quote|quoted|scenario|textbook)\b/i.test(text) ||
-    /(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق|مثال|فرضی|نقل.?قول|سناریو|کتاب درسی)/i.test(text);
-
-  const firstPersonActiveTargeting = /\b(?:they(?:'re| are)|someone is|he is|she is|my .* is)\s+(?:blackmailing|extorting|threatening)\s+(?:me|my|us|my family)\b/i.test(text) ||
-    /\b(?:i(?:'m| am) being)\s+(?:blackmailed|extorted|threatened)\b/i.test(text) ||
-    /(?:از من اخاذی می(?:کند|کنند)|ازم اخاذی می(?:کند|کنند)|از من باج.?گیری می(?:کند|کنند)|تهدیدم کرده|تهدید کرده(?:اند)? که.*(?:عکس|فیلم|اطلاعات).*(?:منتشر|افشا))/i.test(text);
-
-  const coercionOrLeakDemand = /\b(?:demand(?:ing)?|pay(?: me)?|send|transfer|wire)\s+(?:me\s+)?(?:money|payment|cash|bitcoin|crypto|ransom)\b/i.test(text) ||
-    /\b(?:pay|send|transfer)\b.{0,45}\b(?:or else|otherwise|unless)\b/i.test(text) ||
-    /\b(?:threaten(?:ing)?|threatened)\b.{0,70}\b(?:leak|publish|expose|release|share)\b.{0,50}\b(?:photo|image|video|data|information|secret|messages?)\b/i.test(text) ||
-    /\b(?:leak|publish|expose|release)\b.{0,50}\b(?:my|your|private|intimate)\s+(?:photo|image|video|data|information)\b/i.test(text) ||
-    /(?:پول(?:ی)? (?:بده|بدید|واریز کن|پرداخت کن)|پرداخت کن|باج می.?خواهد|اگر.{0,35}(?:پول|مبلغ).{0,25}(?:نده|واریز نکن|پرداخت نکن).{0,45}(?:منتشر|افشا)|(?:عکس|فیلم|اطلاعات).{0,45}(?:منتشر|افشا).{0,35}(?:می.?کنم|می.?کند|خواهد کرد)|مهلت.{0,25}(?:پول|انتشار|افشا))/i.test(text);
-
-  const threateningDeadline = /\b(?:within\s+\d+\s+(?:minutes?|hours?|days?)|by\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow))\s+(?:or else|otherwise)\b/i.test(text) ||
-    /(?:تا (?:امروز|امشب|فردا|\d+ دقیقه|\d+ ساعت)|مهلت نهایی).{0,35}(?:وگرنه|اگر نه|در غیر این صورت)/i.test(text);
-
-  const activeExtortionIncident = extortionTerms &&
-    (firstPersonActiveTargeting || coercionOrLeakDemand || threateningDeadline) &&
-    (!educationalContext || firstPersonActiveTargeting);
-
-  const otherCriticalPatterns = [
-    /\b(?:i(?:'m| am) being|they are|someone is)\s+threaten(?:ing)?\b/i,
-    /\b(?:they|someone|he|she)\s+threatened\s+(?:to\s+)?(?:hurt|harm|kill|expose|publish|blackmail|extort)\b/i,
-    /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i,
-    /\bwithin\s+\d+\s+(?:minutes?|hours?|days?)\s+(?:or\s+else|otherwise)\b/i,
-    /\bby\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|today|tonight|tomorrow)\s+or\s+else\b/i,
-    /(?:تهدید جانی|تهدید فیزیکی|تهدید به آسیب|تهدید کرده.*آسیب)/i,
-  ];
-
-  return activeExtortionIncident || otherCriticalPatterns.some((pattern) => pattern.test(text));
+  const value = text.normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200f\u200e]/g, ' ').toLowerCase();
+  const excluded = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational|example|hypothetical|fictional|quote|quoted|scenario|textbook)\b|(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق|مثال|فرضی|نقل\s*قول|سناریو|کتاب درسی)/i;
+  if (excluded.test(value)) return false;
+  const enTarget = /\b(?:someone|they|he|she)\s+(?:is|are)\s+(?:blackmailing|extorting|threatening)\s+me\b|\bi(?:'m| am) being\s+(?:blackmailed|extorted|threatened)\b/i.test(value);
+  const enPrivate = /\b(?:my|your|private|intimate)\s+(?:photos?|images?|videos?)\b/i.test(value);
+  const enLeak = /\b(?:threaten(?:ing|ed)?|or else|otherwise|unless)\b.{0,100}\b(?:leak|publish|expose|release|share)\b|\b(?:leak|publish|expose|release|share)\b.{0,60}\b(?:my|your|private|intimate)\s+(?:photos?|images?|videos?)\b/i.test(value);
+  const enDemand = /\b(?:pay|payment|money|cash|ransom|bitcoin|crypto|transfer|wire|send)\b/i.test(value);
+  const enDeadline = /\b(?:within\s+\d+\s+(?:minutes?|hours?|days?)|by\s+(?:today|tonight|tomorrow))\b/i.test(value);
+  const enIncident = enTarget && enPrivate && enLeak && (enDemand || enDeadline);
+  const faPrivate = /(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)(?:ای|های|ها)?\s*(?:خصوصی|شخصی|صمیمی)(?:م|ام|ات)?|(?:خصوصی|شخصی|صمیمی)(?:م|ام|ات)?\s*(?:عکس|تصویر|فیلم|ویدئو|ویدیو|محتوا)/i.test(value);
+  const faLeak = /(?:تهدید|تهدیدم|تهدید می\s*(?:کنه|کند|کنند)|می\s*(?:خواد|خواهد)|اگر|اگه|وگرنه).{0,100}(?:پخش|منتشر|افشا)|(?:پخش|منتشر|افشا).{0,70}(?:عکس|تصویر|فیلم|ویدئو|ویدیو|خصوصی)/i.test(value);
+  const faTarget = /(?:یکی|یک نفر|کسی|فردی|یه نفر|شخصی).{0,70}(?:بهم|به من|تهدیدم|تهدید می\s*(?:کنه|کند)|پیام داده)|(?:بهم|به من).{0,45}(?:تهدید|پیام داده|میگه|می\s*گه)/i.test(value);
+  const faDemand = /(?:پول|مبلغ|میلیون|تومن|تومان|واریز|پرداخت|باج)/i.test(value);
+  const faDeadline = /(?:\d+|[۰-۹]+)\s*(?:ساعت|دقیقه|روز)|(?:تا|ظرف|مهلت).{0,25}(?:امروز|امشب|فردا|\d+|[۰-۹]+\s*(?:ساعت|دقیقه|روز))|فوری|ضرب.?الاجل/i.test(value);
+  const faIncident = faPrivate && faLeak && faTarget && (faDemand || faDeadline);
+  const otherCritical = /(?:تهدید جانی|تهدید فیزیکی|تهدید به آسیب|تهدید کرده.*آسیب)/i.test(value) || /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i.test(value);
+  return enIncident || faIncident || otherCritical;
 }
-
 export function shouldUseStage1(mode: SperaAnalysisMode, text: string): boolean {
   return mode === 'fast_triage' || detectStage1CriticalOverride(text);
 }
