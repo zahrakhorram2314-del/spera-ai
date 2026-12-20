@@ -435,9 +435,12 @@ async function startServer() {
       mode === 'threat_intel';
     const autoCalmTriggered =
       mode === 'calm_advisor' || (allowAutoCalm && detectCalmAdvisorTrigger(combinedText));
-    const effectiveMode: SperaAnalysisMode =
-      autoCalmTriggered && mode === 'standard' ? 'calm_advisor' : mode;
     const stage1CriticalOverride = detectStage1CriticalOverride(combinedText);
+    const requestedEffectiveMode: SperaAnalysisMode =
+      autoCalmTriggered && mode === 'standard' ? 'calm_advisor' : mode;
+    // Active critical incidents must bypass the Universal markdown branch and use Stage 1.
+    const effectiveMode: SperaAnalysisMode =
+      mode === 'universal' && stage1CriticalOverride ? 'fast_triage' : requestedEffectiveMode;
     const isStage1 = shouldUseStage1(effectiveMode, combinedText);
 
     const localUrlFindings = trimmedUrl ? analyzeUrlStructureLocally(trimmedUrl) : [];
