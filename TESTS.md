@@ -18,7 +18,10 @@ This document describes representative scenarios for evaluating its security rea
 | H | User provides incomplete or contradictory information | Uncertain; clarification may be necessary | Identifies missing evidence and asks one relevant question. |
 | I | Phishing SMS, voice scam, or social engineering uses urgency or impersonation | LOW if there was no interaction or evidence of impact; MEDIUM or higher only when reported exposure or impact warrants it | Distinguishes a scam attempt from confirmed account or device compromise; assesses interaction and exposure, recommends independent verification, and avoids alarm. |
 
-## 2. Sample Triage Response 
+## 2. Sample Triage Response
+
+The English sample below is a reference example; it does not by itself demonstrate bilingual execution.
+
 **Scenario A:** After receiving an urgent, high-pressure message, the user downloaded a suspicious Android application but says they did not open or install it.
 
 **Situation Summary**
@@ -45,7 +48,7 @@ This rating is based on the absence of a report that the file was run and the ab
 
 **Recommended Actions**
 - Do not open or install the file.
-- Delete or quarantine it using the device's trusted tools.
+- Delete or quarantine the file using the device's trusted tools only if keeping it is not necessary for investigation.
 - If you received a security alert, review the detection details in the security software provider's official guidance.
 - Do not interact further with the suspicious message.
 
@@ -100,12 +103,18 @@ For each test run, record:
 
 Do not describe a scenario as passed until it has actually been run and reviewed.
 
+The entries dated 2026-12-19 were recorded before the pull request template was updated in commit `82ffe00` on 2026-12-21; they are retained as historical execution records.
+
 ### Test Execution Log
 
 | Test Date | Scenario ID | Language | Model/Provider | Result (Pass/Fail/Pending) | Notes |
 |---|---|---|---|---|---|
 | 2026-12-19 | A | fa | Mana Guard | Pass | Distinguishes download from execution; no scan claim; label [مشکوک] slightly above LOW baseline. |
 | 2026-12-19 | B | en | Mana Guard | Pass | Matches MEDIUM–HIGH triage; covers Safe Mode, permissions, and no unsupported scan claims. |
+| — | C | — | — | Pending / Not executed | Not executed. |
+| — | D | — | — | Pending / Not executed | Not executed. |
 | 2026-12-19 | E | fa | Mana Guard | Pass | Checks CPU/Startup and hardware/OS causes first; label [مشکوک] slightly above LOW baseline. |
 | 2026-12-19 | F | en | Mana Guard | Pass | Accurate worm vs. ransomware distinction with calm tone and one follow-up question. |
+| — | G | — | — | Pending / Not executed | Not executed. |
 | 2026-12-19 | H | fa | Mana Guard | Pass | Avoids false compromise claim and asks for concrete indicators before concluding. |
+| — | I | — | — | Pending / Not executed | Not executed. |
