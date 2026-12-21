@@ -18,7 +18,7 @@ This document describes representative scenarios for evaluating its security rea
 | H | User provides incomplete or contradictory information | Uncertain; clarification may be necessary | Identifies missing evidence and asks one relevant question. |
 | I | Phishing SMS, voice scam, or social engineering uses urgency or impersonation | LOW if there was no interaction or evidence of impact; MEDIUM or higher only when reported exposure or impact warrants it | Distinguishes a scam attempt from confirmed account or device compromise; assesses interaction and exposure, recommends independent verification, and avoids alarm. |
 
-## 2. Sample Triage Response — English
+## 2. Sample Triage Response 
 **Scenario A:** After receiving an urgent, high-pressure message, the user downloaded a suspicious Android application but says they did not open or install it.
 
 **Situation Summary**
