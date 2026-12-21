@@ -229,7 +229,33 @@ Google AI Studio · Gemini · Google Search grounding · React · TypeScript · 
 
 ## Project Status
 
-**Active development.** Mana Guard is being refined through implementation, scenario-based review, and planned safety evaluation. The long-term goal is to build a transparent, useful, and human-centered assistant that helps people understand digital risks and respond with greater confidence and control.
+**Active development.** The current core build has a baseline of **18/18 passing tests**.
+
+### Current Implementation
+
+- Bilingual support (Persian and English).
+- Adaptive Emergency Response and Emergency Chat workflows.
+- Voice Guard signals, threat-precedence safeguards, and request-validation protections.
+- Evidence-aware guidance with explicit uncertainty and user-centered safety principles.
+
+Voice Guard and Stage 1 threat-precedence logic—including the distinction between real-world reports and educational examples in Persian and English—have been audited and remediated on dedicated development branches.
+
+### Women-Centered Design
+
+Mana Guard aims to make digital security guidance more accessible and supportive for women, particularly in situations involving online impersonation, social engineering, privacy risks, and personal-data exposure. Its design emphasizes user autonomy, privacy, clarity, and non-blaming communication. This is a design priority, not a claim of a separately validated women-specific security model.
+
+### Upcoming Development: BYOK
+
+Bring Your Own Key (BYOK) is the next planned development phase. Its architecture and security policy have been reviewed, but implementation has **not started**.
+
+The approved policy specifies:
+- Per-user API-key isolation tied to an authenticated Firebase session.
+- Temporary server-side RAM storage only.
+- No persistence of user-supplied keys in files, databases, or logs.
+- Clearing temporary credentials upon disconnection and server restart.
+- Consistent handling across text and voice workflows.
+
+The long-term goal is to build a transparent, useful, and human-centered assistant that helps people understand digital risks and respond with greater confidence and control.
 
 ---
 
