@@ -366,6 +366,7 @@ async function startServer() {
   const transcribeLimiter = createFixedWindowRateLimiter(3, 60_000);
   const liveConnectionLimiter = createFixedWindowRateLimiter(5, 60_000);
   const liveMessageWindows = new WeakMap<WebSocket, { startedAt: number; count: number }>();
+  const activeLiveConnections = new Map<string, number>();
 
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -793,9 +794,12 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
       const requestUrl = new URL(req.url || '/', 'http://localhost');
       if (requestUrl.pathname !== '/ws/spera-live') return reject(404, 'Not Found');
       if (!isAllowedOrigin(req.headers.origin, allowedOrigins)) return reject(403, 'Forbidden');
-      const connectionLimit = liveConnectionLimiter(req.socket.remoteAddress || 'unknown');
+      const clientIp = req.socket.remoteAddress || 'unknown';
+      const connectionLimit = liveConnectionLimiter(clientIp);
       if (!connectionLimit.allowed) return reject(429, 'Too Many Requests');
+      if ((activeLiveConnections.get(clientIp) ?? 0) >= 2) return reject(429, 'Too Many Requests');
       wss.handleUpgrade(req, socket, head, (ws) => {
+        activeLiveConnections.set(clientIp, (activeLiveConnections.get(clientIp) ?? 0) + 1);
         wss.emit('connection', ws, req);
       });
     } catch {
@@ -828,6 +832,15 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
 
     let session: Awaited<ReturnType<GoogleGenAI['live']['connect']>> | null = null;
     let closedByClient = false;
+    let connectionReleased = false;
+    const clientIp = req.socket.remoteAddress || 'unknown';
+    const releaseConnection = () => {
+      if (connectionReleased) return;
+      connectionReleased = true;
+      const active = activeLiveConnections.get(clientIp) ?? 0;
+      if (active <= 1) activeLiveConnections.delete(clientIp);
+      else activeLiveConnections.set(clientIp, active - 1);
+    };
 
     const closeSession = () => {
       if (session) {
@@ -843,11 +856,13 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
     clientWs.on('close', () => {
       closedByClient = true;
       closeSession();
+      releaseConnection();
     });
 
     clientWs.on('error', () => {
       closedByClient = true;
       closeSession();
+      releaseConnection();
     });
 
     try {
@@ -879,8 +894,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
               }
             },
             onerror: (event) => {
-              const errMsg = event?.message || 'Live transcription session encountered an error.';
-              sendSafe({ type: 'error', message: errMsg });
+              sendSafe({ type: 'error', message: 'Live transcription is temporarily unavailable. Please reconnect.' });
             },
             onclose: () => {
               if (!closedByClient) {
@@ -934,8 +948,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
               }
             },
             onerror: (event) => {
-              const errMsg = event?.message || 'Live voice session encountered an error.';
-              sendSafe({ type: 'error', message: errMsg });
+              sendSafe({ type: 'error', message: 'Live voice is temporarily unavailable. Please reconnect.' });
             },
             onclose: () => {
               if (!closedByClient) {
