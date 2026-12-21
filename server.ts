@@ -12,6 +12,14 @@ import {
 } from '@google/genai';
 import { WebSocketServer, type WebSocket } from 'ws';
 import {
+  AnalyzeRequestSchema,
+  TranscribeRequestSchema,
+  LiveClientMessageSchema,
+  buildAllowedOrigins,
+  createFixedWindowRateLimiter,
+  isAllowedOrigin,
+} from './server/security.ts';
+import {
   analyzeUrlStructureLocally,
   buildSperaSystemInstruction,
   buildSperaVoiceSystemInstruction,
@@ -56,15 +64,6 @@ const ALLOWED_AUDIO_MIMES = new Set([
 ]);
 
 const ALLOWED_LIVE_VOICES = new Set(['Zephyr', 'Kore', 'Puck', 'Charon', 'Fenrir']);
-
-import {
-  AnalyzeRequestSchema,
-  TranscribeRequestSchema,
-  LiveClientMessageSchema,
-  buildAllowedOrigins,
-  createFixedWindowRateLimiter,
-  isAllowedOrigin,
-} from './server/security.ts';
 
 const StructuredAnalysisSchema = {
   type: Type.OBJECT,
@@ -384,6 +383,13 @@ async function startServer() {
     next();
   });
 
+  const requireBrowserOrigin = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (!isAllowedOrigin(req.headers.origin, allowedOrigins)) {
+      return res.status(403).json({ error: 'Origin is not allowed.' });
+    }
+    next();
+  };
+
   const requestIp = (req: express.Request) => req.ip || req.socket.remoteAddress || 'unknown';
   const rateLimit = (limiter: ReturnType<typeof createFixedWindowRateLimiter>) =>
     (req: express.Request, res: express.Response, next: express.NextFunction) => {
@@ -408,7 +414,7 @@ async function startServer() {
     res.json({ status: 'ok', service: 'spera-api' });
   });
 
-  app.post('/api/spera/analyze', rateLimit(analyzeLimiter), async (req, res) => {
+  app.post('/api/spera/analyze', requireBrowserOrigin, rateLimit(analyzeLimiter), async (req, res) => {
     const parsed = AnalyzeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ error: 'Invalid request payload.' });
@@ -718,7 +724,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
     }
   });
 
-  app.post('/api/spera/transcribe', rateLimit(transcribeLimiter), async (req, res) => {
+  app.post('/api/spera/transcribe', requireBrowserOrigin, rateLimit(transcribeLimiter), async (req, res) => {
     const parsed = TranscribeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ error: 'Invalid audio transcription payload.' });
@@ -779,6 +785,11 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
+
+  app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    console.error('SPERA request failed (internal error).');
+    if (!res.headersSent) res.status(500).json({ error: 'An unexpected server error occurred.' });
+  });
 
   const httpServer = http.createServer(app);
   const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024, perMessageDeflate: false });
