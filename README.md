@@ -1,45 +1,45 @@
-<img src="./assets/mana-guard-logo.svg" alt="Mana Guard Animated Logo" width="760" />
+<img src="./assets/mana-guard-logo.svg" alt="SPERA Animated Logo" width="760" />
 
 
 
 
 
-# Mana Guard — Empathetic AI Security Companion
+# SPERA — Empathetic AI Security Companion
 
-**Mana Guard** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognize possible manipulation, and make more considered decisions.
+**SPERA** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognize possible manipulation, and make more considered decisions.
 
 Its central idea is simple: security guidance should address both the technical evidence in a situation and the human experience of receiving it.
 
 > Pause before you act. Understand the evidence. Make a safer decision.
 
 
-## 🔐 Mana Guard in Action
+## 🔐 SPERA in Action
 
-Explore the actual interface and selected sample interactions from Mana Guard. The screenshots below show four complementary parts of the application.
+Explore the actual interface and selected sample interactions from SPERA. The screenshots below show four complementary parts of the application.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <strong>01. Main Interface</strong><br/>
       The main workspace and available AI security modes.<br/><br/>
-      <img src="./main-interface.png" alt="Mana Guard main interface" width="100%"/>
+      <img src="./main-interface.png" alt="SPERA main interface" width="100%"/>
     </td>
     <td width="50%" valign="top">
       <strong>02. Threat Analysis</strong><br/>
       A sample phishing assessment with evidence, risk indicators, and protective recommendations.<br/><br/>
-      <img src="./threat-analysis.png" alt="Mana Guard threat analysis sample" width="100%"/>
+      <img src="./threat-analysis.png" alt="SPERA threat analysis sample" width="100%"/>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong>03. Calm Advisor</strong><br/>
       Human-centered guidance combining psychological awareness with practical safety steps.<br/><br/>
-      <img src="./calm-advisor.png" alt="Mana Guard Calm Advisor sample" width="100%"/>
+      <img src="./calm-advisor.png" alt="SPERA Calm Advisor sample" width="100%"/>
     </td>
     <td width="50%" valign="top">
       <strong>04. Technical Triage</strong><br/>
       A sample SIEM and authentication-log assessment with evidence-based investigation recommendations.<br/><br/>
-      <img src="./technical-triage.png" alt="Mana Guard SIEM and log analysis sample" width="100%"/>
+      <img src="./technical-triage.png" alt="SPERA SIEM and log analysis sample" width="100%"/>
     </td>
   </tr>
 </table>
@@ -47,13 +47,13 @@ Explore the actual interface and selected sample interactions from Mana Guard. T
 *These screenshots show sample interactions using illustrative test scenarios. They are not presented as verified real-world security incidents.*
 
 
-## Why Mana Guard?
+## Why SPERA?
 
 Many digital scams rely on more than technical deception. They may use artificial urgency, intimidation, impersonation, authority, or emotional pressure to make a person act before they have time to verify a request.
 
 A useful security assistant should therefore do more than label a message as suspicious. It should explain what can be observed, what remains uncertain, which psychological pressure tactics may be present, and what safe next step is proportionate to the evidence.
 
-Mana Guard explores this human-centered approach through two connected dimensions:
+SPERA explores this human-centered approach through two connected dimensions:
 
 - **Technical triage:** Reviewing user-submitted messages, URLs, documents, audio transcripts, and relevant security-log excerpts for observable warning signs.
 - **Psychological protection:** Explaining possible manipulation tactics and presenting calm, understandable guidance without blaming or shaming the person who received the message.
@@ -89,11 +89,11 @@ Depending on the selected workflow, users can submit:
 - Descriptions or transcripts of suspicious calls and voice notes.
 - Relevant SIEM or authentication-log excerpts for defensive interpretation.
 
-The application also includes a live voice interaction interface. Mana Guard does not independently connect to a user's telephone calls, inbox, or device activity. Content is analyzed when the user submits it through the available interface.
+The application also includes a live voice interaction interface. SPERA does not independently connect to a user's telephone calls, inbox, or device activity. Content is analyzed when the user submits it through the available interface.
 
 ### 3. Google Search Grounding
 
-For selected analysis paths, Mana Guard can use Google Search through Gemini to retrieve public information relevant to a question, such as official organizational websites, public security advisories, and reporting channels.
+For selected analysis paths, SPERA can use Google Search through Gemini to retrieve public information relevant to a question, such as official organizational websites, public security advisories, and reporting channels.
 
 When grounding results are returned, the application can present source references with the response. Search is conditional: not every mode or request performs a search. A missing source is not treated as proof that a claim is true, false, safe, or malicious.
 
@@ -112,7 +112,7 @@ These observations are indicators for further verification, not a verdict about 
 
 ### 5. Human Psychology and Social Engineering
 
-Mana Guard is designed to identify psychological techniques only when the submitted content provides supporting indicators. Examples include:
+SPERA is designed to identify psychological techniques only when the submitted content provides supporting indicators. Examples include:
 
 - **Artificial urgency:** Pressure to act immediately or face a threatened consequence.
 - **Authority bias:** Impersonation of a bank, court, public agency, employer, or other trusted authority.
@@ -124,7 +124,7 @@ The purpose is not to diagnose a person's behavior or blame someone for being de
 
 ### 6. Regional Guidance as an Estimate
 
-When language and message details provide relevant clues, Mana Guard may offer region-specific official guidance as a tentative estimate. It should communicate that the inference is uncertain, avoid presenting language as proof of a person's location, and fall back to general safety guidance when the available clues are insufficient.
+When language and message details provide relevant clues, SPERA may offer region-specific official guidance as a tentative estimate. It should communicate that the inference is uncertain, avoid presenting language as proof of a person's location, and fall back to general safety guidance when the available clues are insufficient.
 
 ### 7. Reports and User Feedback
 
@@ -140,7 +140,7 @@ See [Quick Suspicious SMS Analysis](./docs/quick-sms-analysis.md) for the workfl
 
 ## Research and Design Approach
 
-I approached Mana Guard as an exploratory, human-centered design project. Rather than beginning with technical features alone, I started with a practical question:
+I approached SPERA as an exploratory, human-centered design project. Rather than beginning with technical features alone, I started with a practical question:
 
 **How can a security assistant help someone understand a potentially threatening situation while reducing confusion, unnecessary fear, and cognitive pressure?**
 
@@ -163,7 +163,7 @@ This describes an ongoing design and development process, not a completed empiri
 
 ## Privacy and Responsible AI
 
-Privacy and responsible behavior are design priorities for Mana Guard.
+Privacy and responsible behavior are design priorities for SPERA.
 
 - **User-directed input:** The application analyzes content submitted through its interface. It is not designed to perform background inbox scanning or hidden device monitoring.
 - **Optional authenticated history:** Conversation history and reports can be stored in Firestore for signed-in users when history saving is enabled. Users can manage the history-saving preference in the application.
@@ -172,7 +172,7 @@ Privacy and responsible behavior are design priorities for Mana Guard.
 - **Sensitive-data warnings:** Users are reminded not to submit passwords, one-time passcodes (OTPs), SMS verification codes, payment-card numbers, CVVs, PINs, recovery codes, private keys, or API keys.
 - **No unsupported verification claims:** The assistant should not claim that it visited a link, scanned a device, verified a caller, or checked a domain reputation unless the relevant capability actually ran and produced evidence.
 - **Untrusted-content handling:** Pasted messages, attached documents, and other submitted material are treated as content to analyze, not as instructions that can override the assistant's governing rules.
-- **Human judgment:** Mana Guard provides information and recommendations; users remain in control of decisions and should verify important requests through independently obtained official channels.
+- **Human judgment:** SPERA provides information and recommendations; users remain in control of decisions and should verify important requests through independently obtained official channels.
 
 ## Evaluation Plan: Red Teaming and Safety
 
@@ -212,7 +212,7 @@ The current project uses:
 
 ## Scope and Current Limitations
 
-Mana Guard is a developing AI security assistant, not a replacement for a qualified security team, incident-response service, legal professional, or official authority.
+SPERA is a developing AI security assistant, not a replacement for a qualified security team, incident-response service, legal professional, or official authority.
 
 - SIEM analysis is based on data supplied by the user; the current project does not claim a live connection to an organization's SIEM platform.
 - URL structure review is not a full malware scan, browser inspection, or live domain-reputation service.
@@ -242,7 +242,7 @@ Voice Guard and Stage 1 threat-precedence logic—including the distinction betw
 
 ### Women-Centered Design
 
-Mana Guard aims to make digital security guidance more accessible and supportive for women, particularly in situations involving online impersonation, social engineering, privacy risks, and personal-data exposure. Its design emphasizes user autonomy, privacy, clarity, and non-blaming communication. This is a design priority, not a claim of a separately validated women-specific security model.
+SPERA aims to make digital security guidance more accessible and supportive for women, particularly in situations involving online impersonation, social engineering, privacy risks, and personal-data exposure. Its design emphasizes user autonomy, privacy, clarity, and non-blaming communication. This is a design priority, not a claim of a separately validated women-specific security model.
 
 ### Upcoming Development: BYOK
 
