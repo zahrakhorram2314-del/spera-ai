@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectStage1CriticalOverride, shouldUseStage1, buildStage1OutputInstruction, detectPotentialSensitiveInput, buildSperaSystemInstruction } from '../server/speraPrompt.ts';
+import { detectStage1CriticalOverride, shouldUseStage1, buildStage1OutputInstruction, detectPotentialSensitiveInput, buildSperaSystemInstruction, detectVoiceCallThreatSignals } from '../server/speraPrompt.ts';
 import { getStage1RiskLabel } from '../src/i18n/translations.ts';
 import { buildStage1PlainCopyText } from '../src/components/AnalysisCard.tsx';
 
@@ -83,6 +83,19 @@ describe('Stage 1 safety and compatibility', () => {
     ];
     for (const sample of samples) assert.equal(detectPotentialSensitiveInput(sample), true, sample);
     assert.equal(detectPotentialSensitiveInput('Please check whether this message is phishing.'), false);
+  });
+  it('detects suspicious-call signals in Universal mode without escalating Stage 1 by itself', () => {
+    const samples = [
+      'I received a suspicious phone call asking me to share an OTP.',
+      'تماس مشکوکی داشتم و از من کد تأیید خواستند.',
+    ];
+    for (const sample of samples) {
+      assert.equal(detectVoiceCallThreatSignals(sample), true, sample);
+      assert.equal(detectStage1CriticalOverride(sample), false, sample);
+      assert.equal(shouldUseStage1('universal', sample), false, sample);
+    }
+    const instruction = buildSperaSystemInstruction('en', 'universal', false, true);
+    assert.match(instruction, /VOICE & CALL THREAT ALERT/);
   });
   it('keeps prompt-injection text classified as untrusted input', () => {
     const instruction = buildSperaSystemInstruction('en', 'standard', false);
