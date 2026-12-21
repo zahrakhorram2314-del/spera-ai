@@ -987,7 +987,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
         const window = liveMessageWindows.get(clientWs);
         if (!window || now - window.startedAt >= 10_000) {
           liveMessageWindows.set(clientWs, { startedAt: now, count: 1 });
-        } else if (window.count >= 30) {
+        } else if (window.count >= 50) {
           clientWs.close(1008, 'Message rate limit exceeded');
           closeSession();
           return;
