@@ -11,7 +11,6 @@ import {
   type LiveServerMessage,
 } from '@google/genai';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { z } from 'zod';
 import {
   analyzeUrlStructureLocally,
   buildSperaSystemInstruction,
@@ -58,44 +57,14 @@ const ALLOWED_AUDIO_MIMES = new Set([
 
 const ALLOWED_LIVE_VOICES = new Set(['Zephyr', 'Kore', 'Puck', 'Charon', 'Fenrir']);
 
-const TranscribeRequestSchema = z.object({
-  audioBase64: z.string().min(1).max(20_000_000),
-  mimeType: z.string().min(1).max(150),
-  language: z.enum(['en', 'fa']).default('en'),
-});
-
-const AnalyzeRequestSchema = z.object({
-  message: z.string().max(15000).default(''),
-  url: z.string().max(1000).optional(),
-  language: z.enum(['en', 'fa']).default('en'),
-  mode: z
-    .enum([
-      'standard',
-      'deep_thinking',
-      'fast_triage',
-      'calm_advisor',
-      'threat_intel',
-      'siem_defense',
-      'universal',
-    ])
-    .default('standard'),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(['user', 'assistant']),
-        content: z.string().max(8000),
-      })
-    )
-    .max(12)
-    .optional(),
-  attachment: z
-    .object({
-      name: z.string().max(255),
-      mimeType: z.string().max(150),
-      dataBase64: z.string().max(20_000_000), // ~15MB decoded cap
-    })
-    .optional(),
-});
+import {
+  AnalyzeRequestSchema,
+  TranscribeRequestSchema,
+  LiveClientMessageSchema,
+  buildAllowedOrigins,
+  createFixedWindowRateLimiter,
+  isAllowedOrigin,
+} from './server/security.ts';
 
 const StructuredAnalysisSchema = {
   type: Type.OBJECT,
@@ -391,19 +360,57 @@ async function fetchSearchGroundingContext(
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '25mb' }));
+  const isProduction = process.env.NODE_ENV === 'production';
+  const allowedOrigins = buildAllowedOrigins(process.env, isProduction);
+  const analyzeLimiter = createFixedWindowRateLimiter(8, 60_000);
+  const transcribeLimiter = createFixedWindowRateLimiter(3, 60_000);
+  const liveConnectionLimiter = createFixedWindowRateLimiter(5, 60_000);
+  const liveMessageWindows = new WeakMap<WebSocket, { startedAt: number; count: number }>();
+
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && !isAllowedOrigin(origin, allowedOrigins)) {
+      return res.status(403).json({ error: 'Origin is not allowed.' });
+    }
+    if (origin && isAllowedOrigin(origin, allowedOrigins)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
+    if (req.method === 'OPTIONS') return res.sendStatus(origin && isAllowedOrigin(origin, allowedOrigins) ? 204 : 403);
+    next();
+  });
+
+  const requestIp = (req: express.Request) => req.ip || req.socket.remoteAddress || 'unknown';
+  const rateLimit = (limiter: ReturnType<typeof createFixedWindowRateLimiter>) =>
+    (req: express.Request, res: express.Response, next: express.NextFunction) => {
+      const result = limiter(requestIp(req));
+      if (!result.allowed) {
+        res.setHeader('Retry-After', String(Math.ceil(result.retryAfterMs / 1000)));
+        return res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+      }
+      next();
+    };
+
+  app.use(express.json({ limit: '22mb', strict: true, type: 'application/json' }));
+  app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (err && typeof err === 'object' && 'type' in err && err.type === 'entity.too.large') {
+      return res.status(413).json({ error: 'Request payload is too large.' });
+    }
+    if (err instanceof SyntaxError) return res.status(400).json({ error: 'Malformed JSON request.' });
+    return next(err);
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'spera-api' });
   });
 
-  app.post('/api/spera/analyze', async (req, res) => {
+  app.post('/api/spera/analyze', rateLimit(analyzeLimiter), async (req, res) => {
     const parsed = AnalyzeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({
-        error: 'Invalid request payload.',
-        details: parsed.error.issues.map((i) => i.message),
-      });
+      return res.status(400).json({ error: 'Invalid request payload.' });
     }
 
     const { message, url, language, mode, history, attachment } = parsed.data;
@@ -703,20 +710,17 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
               : 'Gemini API rate limit or free-tier quota exceeded. Please wait a moment and retry, or select a billing-enabled API key in Settings > Secrets to increase your quota.',
         });
       }
-      console.error('SPERA analysis unexpected error:', errMsg);
+      console.error('SPERA analysis failed (internal error).');
       return res.status(500).json({
         error: 'Unable to complete the security analysis right now. Please try again shortly.',
       });
     }
   });
 
-  app.post('/api/spera/transcribe', async (req, res) => {
+  app.post('/api/spera/transcribe', rateLimit(transcribeLimiter), async (req, res) => {
     const parsed = TranscribeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({
-        error: 'Invalid audio transcription payload.',
-        details: parsed.error.issues.map((i) => i.message),
-      });
+      return res.status(400).json({ error: 'Invalid audio transcription payload.' });
     }
 
     const { audioBase64, mimeType, language } = parsed.data;
@@ -754,7 +758,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
     } catch (err: unknown) {
       const mapped = mapGeminiErrorMessage(err, language);
       if (mapped.status === 500) {
-        console.error('SPERA audio transcription error:', err instanceof Error ? err.message : String(err));
+        console.error('SPERA audio transcription failed (internal error).');
       }
       return res.status(mapped.status).json({ error: mapped.message });
     }
@@ -776,19 +780,26 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
   }
 
   const httpServer = http.createServer(app);
-  const wss = new WebSocketServer({ noServer: true });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024, perMessageDeflate: false });
 
   httpServer.on('upgrade', (req, socket, head) => {
+    const reject = (status: number, message: string) => {
+      if (!socket.destroyed) {
+        socket.write(`HTTP/1.1 ${status} ${message}\r\nConnection: close\r\n\r\n`);
+        socket.destroy();
+      }
+    };
     try {
       const requestUrl = new URL(req.url || '/', 'http://localhost');
-      if (requestUrl.pathname !== '/ws/spera-live') {
-        return;
-      }
+      if (requestUrl.pathname !== '/ws/spera-live') return reject(404, 'Not Found');
+      if (!isAllowedOrigin(req.headers.origin, allowedOrigins)) return reject(403, 'Forbidden');
+      const connectionLimit = liveConnectionLimiter(req.socket.remoteAddress || 'unknown');
+      if (!connectionLimit.allowed) return reject(429, 'Too Many Requests');
       wss.handleUpgrade(req, socket, head, (ws) => {
         wss.emit('connection', ws, req);
       });
     } catch {
-      socket.destroy();
+      reject(400, 'Bad Request');
     }
   });
 
@@ -947,24 +958,29 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
       });
 
       clientWs.on('message', (raw) => {
-        if (!session) return;
+        if (!session || clientWs.readyState !== clientWs.OPEN) return;
+        const now = Date.now();
+        const window = liveMessageWindows.get(clientWs);
+        if (!window || now - window.startedAt >= 10_000) {
+          liveMessageWindows.set(clientWs, { startedAt: now, count: 1 });
+        } else if (window.count >= 30) {
+          clientWs.close(1008, 'Message rate limit exceeded');
+          closeSession();
+          return;
+        } else {
+          window.count += 1;
+        }
         try {
-          const msg = JSON.parse(raw.toString()) as {
-            type?: string;
-            data?: string;
-            text?: string;
-          };
-          if (msg.type === 'audio' && typeof msg.data === 'string' && msg.data.length > 0) {
+          const decoded = JSON.parse(raw.toString());
+          const parsedMessage = LiveClientMessageSchema.safeParse(decoded);
+          if (!parsedMessage.success) return;
+          const msg = parsedMessage.data;
+          if (msg.type === 'audio') {
             session.sendRealtimeInput({
               audio: { data: msg.data, mimeType: 'audio/pcm;rate=16000' },
             });
-          } else if (
-            mode === 'conversation' &&
-            msg.type === 'text' &&
-            typeof msg.text === 'string' &&
-            msg.text.trim().length > 0
-          ) {
-            session.sendRealtimeInput({ text: msg.text.trim() });
+          } else if (mode === 'conversation' && msg.type === 'text') {
+            session.sendRealtimeInput({ text: msg.text });
           }
         } catch {
           // Ignore malformed client frames
@@ -972,7 +988,7 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
       });
     } catch (err: unknown) {
       const mapped = mapGeminiErrorMessage(err, lang);
-      console.warn('SPERA Live WebSocket connection issue:', err instanceof Error ? err.message : String(err));
+      console.warn('SPERA Live WebSocket connection failed (internal error).');
       sendSafe({ type: 'error', message: mapped.message });
       closeSession();
       if (clientWs.readyState === clientWs.OPEN) {
