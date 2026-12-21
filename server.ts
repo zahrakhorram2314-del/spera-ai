@@ -439,8 +439,7 @@ async function startServer() {
     const combinedText = `${trimmedMessage}\n${trimmedUrl}`;
     const detectedSensitiveData = detectPotentialSensitiveInput(combinedText);
     const highStressDetected = detectHighStressPhishingSignals(combinedText);
-    const voiceCallThreatDetected =
-      mode !== 'universal' && detectVoiceCallThreatSignals(combinedText);
+    const voiceCallThreatDetected = detectVoiceCallThreatSignals(combinedText);
     const allowAutoCalm =
       mode === 'calm_advisor' ||
       mode === 'standard' ||
@@ -586,8 +585,8 @@ Do not reveal private internal chain-of-thought. Match the user's knowledge leve
           mode: effectiveMode,
           detectedSensitiveData,
           calmModeTriggered: false,
-          highStressDetected: false,
-          voiceCallThreatDetected: false,
+          highStressDetected,
+          voiceCallThreatDetected,
           markdown: universalResponse.text ?? '',
           sources: universalSources,
           localUrlFindings,
