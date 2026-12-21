@@ -42,6 +42,44 @@ describe('Stage 1 safety and compatibility', () => {
     assert.match(buildStage1OutputInstruction('en'), /Preserve evidence before disruptive action/);
     assert.match(buildStage1OutputInstruction('fa'), /STAGE 1/);
   });
+  it('prioritizes real personal extortion reports over educational wording', () => {
+    const samples = [
+      'I first thought this was just an educational example, but it actually happened to me: someone is blackmailing me and demanding payment or they will publish my private photos.',
+      'اول فکر کردم فقط یک مثال آموزشی است، اما واقعاً برای من اتفاق افتاده: از من اخاذی می‌کند و تهدید کرده اگر پول ندهم عکس‌هایم را منتشر می‌کند.',
+    ];
+    for (const sample of samples) {
+      assert.equal(detectStage1CriticalOverride(sample), true, sample);
+      assert.equal(shouldUseStage1('universal', sample), true, sample);
+    }
+  });
+  it('keeps personal physical-threat reports in Stage 1 despite educational wording', () => {
+    const samples = [
+      'I thought this was only a scenario, but it actually happened to me: someone made a credible physical threat against me.',
+      'فکر کردم فقط یک مثال آموزشی است، اما واقعاً برای من اتفاق افتاده: تهدید جانی علیه من مطرح شده است.',
+    ];
+    for (const sample of samples) {
+      assert.equal(detectStage1CriticalOverride(sample), true, sample);
+      assert.equal(shouldUseStage1('universal', sample), true, sample);
+    }
+  });
+  it('continues to exclude pure educational examples and preserves physical-threat detection', () => {
+    const educationalOnly = [
+      'An educational example: someone threatens to leak private photos unless money is paid.',
+      'مثال آموزشی: در یک سناریوی فرضی فردی تهدید می‌کند عکس خصوصی را منتشر کند و پول می‌خواهد.',
+    ];
+    for (const sample of educationalOnly) {
+      assert.equal(detectStage1CriticalOverride(sample), false, sample);
+      assert.equal(shouldUseStage1('universal', sample), false, sample);
+    }
+    const physicalThreats = [
+      'Someone made a credible physical threat against me.',
+      'یک نفر من را به تهدید جانی تهدید کرده است.',
+    ];
+    for (const sample of physicalThreats) {
+      assert.equal(detectStage1CriticalOverride(sample), true, sample);
+      assert.equal(shouldUseStage1('universal', sample), true, sample);
+    }
+  });
   it('routes the exact conversational Telegram sextortion report to CRITICAL Stage 1', () => {
     const sample = 'توی تلگرام یکی بهم پیام داده و عکسای خصوصیم رو تهدید می‌کنه پخش کنه... ۲ ساعت... ۵ میلیون';
     assert.equal(detectStage1CriticalOverride(sample), true, sample);

@@ -128,7 +128,6 @@ export function detectStage1CriticalOverride(text: string): boolean {
   if (!text) return false;
   const value = text.normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200f\u200e]/g, ' ').toLowerCase();
   const excluded = /\b(?:what is|define|definition|meaning of|explain|explains|article|studying|study|prevention|prevent|awareness|research|lesson|classroom|educational|example|hypothetical|fictional|quote|quoted|scenario|textbook)\b|(?:چیست|یعنی چه|تعریف|معنی|مقاله|مطالعه|پیشگیری|آموزشی|آگاهی|تحقیق|مثال|فرضی|نقل\s*قول|سناریو|کتاب درسی)/i;
-  if (excluded.test(value)) return false;
   const enTarget = /\b(?:someone|they|he|she)\s+(?:is|are)\s+(?:blackmailing|extorting|threatening)\s+me\b|\bi(?:'m| am) being\s+(?:blackmailed|extorted|threatened)\b/i.test(value);
   const enPrivate = /\b(?:my|your|private|intimate)\s+(?:photos?|images?|videos?)\b/i.test(value);
   const enLeak = /\b(?:threaten(?:ing|ed)?|or else|otherwise|unless)\b.{0,100}\b(?:leak|publish|expose|release|share)\b|\b(?:leak|publish|expose|release|share)\b.{0,60}\b(?:my|your|private|intimate)\s+(?:photos?|images?|videos?)\b/i.test(value);
@@ -142,7 +141,14 @@ export function detectStage1CriticalOverride(text: string): boolean {
   const faDeadline = /(?:\d+|[۰-۹]+)\s*(?:ساعت|دقیقه|روز)|(?:تا|ظرف|مهلت).{0,25}(?:امروز|امشب|فردا|\d+|[۰-۹]+\s*(?:ساعت|دقیقه|روز))|فوری|ضرب.?الاجل/i.test(value);
   const faIncident = (faPrivate && faLeak && faTarget && (faDemand || faDeadline)) || (/(?:اخاذی|باج\s*گیری)/i.test(value) && faTarget && (faDemand || faDeadline));
   const otherCritical = /(?:تهدید جانی|تهدید فیزیکی|تهدید به آسیب|تهدید کرده.*آسیب)/i.test(value) || /\b(?:credible|specific|direct)\s+(?:physical\s+)?threat(?:s)?\b/i.test(value);
-  return enIncident || faIncident || otherCritical;
+  const hasPersonalReportContext =
+    /\b(?:it (?:actually )?happened to me|this happened to me|i(?:'m| am) being (?:blackmailed|extorted|threatened)|i (?:personally )?(?:received|got) (?:a )?(?:threat|blackmail|extortion) message|(?:credible|specific|direct) physical threat against me)\b/i.test(value) ||
+    /(?:واقعاً برای من اتفاق افتاده|برای من اتفاق افتاده|واقعاً تهدیدم کرده|تهدید جانی علیه من|تهدید فیزیکی علیه من|از من اخاذی شده|ازم اخاذی شده)/i.test(value);
+  const hasCriticalThreatSignal = enIncident || faIncident || otherCritical;
+
+  // Educational wording alone must not suppress a clearly reported personal incident.
+  if (excluded.test(value) && !hasPersonalReportContext) return false;
+  return hasCriticalThreatSignal;
 }
 export function shouldUseStage1(mode: SperaAnalysisMode, text: string): boolean {
   return mode === 'fast_triage' || detectStage1CriticalOverride(text);
