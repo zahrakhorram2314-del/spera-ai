@@ -1,4 +1,4 @@
-import { createHash, createPublicKey, randomBytes, verify as verifySignature } from 'node:crypto';
+import { createHash, X509Certificate, randomBytes, verify as verifySignature } from 'node:crypto';
 
 const FIREBASE_CERTS_URL =
   'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
@@ -33,7 +33,7 @@ export function verifyFirebaseIdToken(
   certificates: Record<string, string>,
   nowSeconds = Math.floor(Date.now() / 1000)
 ): VerifiedFirebaseIdentity {
-  if (!projectId || token.length > 12_000) throw new Error('Invalid Firebase token.');
+  if (!projectId || token.length > 12_000 || !/^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(token)) throw new Error('Invalid Firebase token.');
   const parts = token.split('.');
   if (parts.length !== 3) throw new Error('Invalid Firebase token.');
 
@@ -44,7 +44,7 @@ export function verifyFirebaseIdToken(
     throw new Error('Invalid Firebase token header.');
   }
 
-  const publicKey = createPublicKey(certificates[header.kid]);
+  const publicKey = new X509Certificate(certificates[header.kid]).publicKey;
   const signedContent = Buffer.from(`${encodedHeader}.${encodedClaims}`);
   const signature = Buffer.from(encodedSignature, 'base64url');
   if (!verifySignature('RSA-SHA256', signedContent, publicKey, signature)) {
@@ -64,7 +64,7 @@ export function verifyFirebaseIdToken(
     !Number.isInteger(claims.auth_time) ||
     (claims.exp as number) <= nowSeconds ||
     (claims.iat as number) > nowSeconds + 300 ||
-    (claims.auth_time as number) > nowSeconds + 300
+    (claims.auth_time as number) > nowSeconds + 300 ||\n    (claims.exp as number) - (claims.iat as number) > 3600
   ) {
     throw new Error('Invalid Firebase token claims.');
   }
