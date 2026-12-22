@@ -1,4 +1,7 @@
-# SPERA Firestore Security Specification (Phase 0 TDD)
+# SPERA Firestore Security Specification (Design Requirements)
+
+> **Validation status:** This document records intended Firestore security invariants and representative adversarial payloads. The accompanying `firestore.rules.test.ts` file currently exports test-case specifications; it is not, by itself, an executable Firebase Emulator test suite. These requirements must not be described as passing tests until they are implemented and run against the Firebase Emulator.
+
 
 ## 1. Data Invariants
 1. **PII Isolation**: User profile documents (`/users/{userId}`) contain email and display name and must only be readable and writable by the verified owner (`request.auth.uid == userId && request.auth.token.email_verified == true`). No blanket `list` is allowed on `/users`.
