@@ -234,7 +234,7 @@ Google AI Studio · Gemini · Google Search grounding · React · TypeScript · 
 ### Recent Verification — 2026-12-22
 
 - **Local production build:** `npm run build` completed successfully, including the Vite client build and server bundle.
-- **Automated tests:** The existing baseline is **18/18 passing tests**.
+- **Automated tests:** The current `npm test` script targets `tests/*.test.ts`. The two test files currently declare **15 test cases** (6 API/WebSocket security-guard cases and 9 Stage 1 cases). The previously reported **18/18** baseline does not match the current declared test count and has not been re-verified against this repository snapshot; treat the current test status as **not freshly verified** until the suite is run.
 - **Gemini API access:** **Under investigation.** The local server starts and loads a non-empty `GEMINI_API_KEY` from `.env`, but direct requests to the Gemini API currently return HTTP 403 with an HTML response. API access is therefore **not verified or resolved**. A successful build does not establish API authorization.
 - **BYOK:** **Not implemented.** The current local environment-variable check only confirms that `GEMINI_API_KEY` is present; it does not verify per-user key isolation, authenticated-session binding, RAM-only lifecycle, or secure handling across text and voice workflows. These remain planned security requirements and require implementation and testing.
 
@@ -246,7 +246,7 @@ Google AI Studio · Gemini · Google Search grounding · React · TypeScript · 
 - Voice Guard signals, threat-precedence safeguards, and request-validation protections.
 - Evidence-aware guidance with explicit uncertainty and user-centered safety principles.
 
-Voice Guard and Stage 1 threat-precedence logic—including the distinction between real-world reports and educational examples in Persian and English—have been audited and remediated on dedicated development branches.
+Related Voice Guard and Stage 1 threat-precedence changes have been worked on in dedicated development branches. Until those changes are merged into the default branch and verified there, they should not be interpreted as part of the default-branch implementation.
 
 ### Women-Centered Design
 
