@@ -12,6 +12,10 @@ Its central idea is simple: security guidance should address both the technical 
 
 > Pause before you act. Understand the evidence. Make a safer decision.
 
+## Guiding Principle
+
+> We don't measure Mana Guard by how impressive it looks, but by how reliably it helps people make safer digital decisions.
+
 
 ## 🔐 Mana Guard in Action
 
