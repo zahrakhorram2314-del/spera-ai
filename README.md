@@ -4,6 +4,14 @@
 
 
 
+## Repository and Product Status
+
+**SPERA** is the GitHub repository for the terminal-based development work, which is still in progress.
+
+**Mana Guard** is the AI security assistant developed in Google AI Studio using Gemini. Its initial build is complete, and it continues to evolve through ongoing improvements to its analysis quality, evidence-based reasoning, uncertainty handling, and user guidance.
+
+The long-term goal is to help users receive clearer, more reliable, and responsible security analysis.
+
 # Mana Guard — Empathetic AI Security Companion
 
 **Mana Guard** is a bilingual (English LTR / Persian RTL) AI security assistant built with Google AI Studio and Gemini. It brings together defensive security analysis and a psychology-informed interaction design to help people understand suspicious digital activity, recognize possible manipulation, and make more considered decisions.
