@@ -200,6 +200,8 @@ The following scenarios form a planned evaluation program. They describe tests t
 
 Evaluation should record the test input, expected behavior, observed response, pass/fail outcome, and any corrective change. This makes future improvements more transparent and reproducible.
 
+> **Conditional Escalation Validation Report:** See [`docs/conditional-escalation/validation-report.md`](docs/conditional-escalation/validation-report.md) for the qualitative before/after behavioral comparison, five developer-run scenario checks (phishing, impersonation, financial fraud, non-diagnostic boundary, and prompt injection), and documented limitations for the Mana Guard Google AI Studio build.
+
 ### Evaluation Record Template
 
 The following illustrative rows show how planned tests can be documented. They are examples of the recording format, not completed test results.
