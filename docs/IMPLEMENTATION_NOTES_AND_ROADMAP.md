@@ -74,6 +74,34 @@ These are design objectives and plausible benefits of the implemented workflows,
 
 The repository supports descriptions such as **psychological manipulation indicators**, **prompt-injection safeguards**, **sensitive-input warnings**, **guided breathing**, and **copy response**. Avoid presenting “Manipulation X-Ray,” “PII masking,” “Calm One-Glance Mode,” or “Copy Safe Alert” as implemented product features unless those exact capabilities are added and verified. Likewise, describe Google Search grounding as an implemented conditional code path—not as guaranteed real-time threat intelligence.
 
+
+## 4. User Well-being: Emotional Decompression After Digital Stress
+
+Mana Guard's human-centered safety approach also considers the user's emotional state after encountering a suspicious message, scam attempt, alarming claim, or other stressful digital event. The goal is not to diagnose or treat a mental-health condition. It is to help the user regain enough calm and clarity to choose a practical next step.
+
+### What the inspected code currently supports
+
+- **Non-judgmental, calm guidance:** Calm Advisor instructions are designed to avoid blame and prioritize clear, proportionate actions, including when a user says they have already interacted with suspicious content.
+- **Optional guided breathing:** the interface includes a guided breathing widget, with a 4-4-6 pattern represented in the translation strings.
+- **Safety-oriented next steps:** the security workflow can help organize what is known, what remains uncertain, and what the user can do next.
+
+**Relevant code:** `server/speraPrompt.ts`, `src/components/AnalysisCard.tsx`, `src/components/GuidedBreathingWidget.tsx`, `src/i18n/translations.ts`.
+
+These are supportive interface and response-design features. They do not establish a dedicated emotional-disclosure journal, a clinical mental-health service, or a measured reduction in user distress.
+
+### Proposed development direction
+
+A future **Emotional Decompression** flow could offer users a brief, optional space to describe how a digital incident affected them, without requiring them to disclose personal or sensitive details. The agent could then:
+
+1. acknowledge the user's concern without judgment or exaggerated reassurance;
+2. separate the immediate digital-security problem from the user's emotional reaction;
+3. offer a short grounding or breathing option that can be skipped;
+4. summarize one or two practical next steps in plain language;
+5. encourage support from a trusted person or an appropriate local service when the user needs help beyond the product's scope.
+
+This flow should be opt-in, privacy-conscious, and designed to avoid collecting unnecessary sensitive information. It must not diagnose, provide therapy, promise that the user is safe, or replace qualified human or emergency support. Any implementation beyond the calm guidance and breathing components listed above remains a roadmap item until it is added and tested.
+
+
 ---
 
 **خلاصه فارسی:** در نسخه بررسی‌شده، تحلیل نشانه‌های مهندسی اجتماعی، دستورهای دفاعی در برابر Prompt Injection، هشدار داده حساس، پاسخ آرام، تمرین تنفس ۴-۴-۶، رابط فارسی/انگلیسی و کپی پاسخ وجود دارد. اما ماسک‌کردن کامل اطلاعات شخصی، هشدار امن اختصاصی برای گروه‌ها، اتصال زنده SIEM، تأیید تضمینی جست‌وجوی زنده و ارزیابی مستقل هنوز قابل ادعا نیستند.
