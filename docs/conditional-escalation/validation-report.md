@@ -6,7 +6,7 @@
 **Status:** Developer-run scenario validation; five scenarios reported as passed  
 **Last updated:** 2026-12-28
 
-> Mana Guard is an independent project built with Google AI Studio and Gemini. It is not an official Google product and is not affiliated with or endorsed by Google.
+
 
 ## 1. Overview
 
